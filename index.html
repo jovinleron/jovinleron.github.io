@@ -5,35 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jovin Leron – Multimedia Journalist & Photojournalist</title>
 <style>
+/* DEFAULT: CLEAN WHITE (LIGHT MODE) WITH PURPLE ACCENT */
 :root{
-  --bg:#e8ebee;
-  --ink:#14181c;
-  --mute:#5b6670;
-  --card:#fff;
-  --line:#c9d0d6;
-  --accent:#1f3a5f;
+  --bg:#ffffff;
+  --bg-soft:#f7f5fa;
+  --ink:#141218;
+  --mute:#5c5666;
+  --card:#ffffff;
+  --line:#e5e0ec;
+  --accent:#6b21a8;
+  --accent-soft:#f3e8ff;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#12161a;
-    --ink:#eef1f3;
-    --mute:#9aa6b0;
-    --card:#1b2127;
-    --line:#2c353d;
-    --accent:#8fb4e3;
-  }
+
+/* DARK MODE (BLACK BACKGROUND WITH PURPLE ACCENT) */
+[data-theme="dark"]{
+  --bg:#0b0a0f;
+  --bg-soft:#14121b;
+  --ink:#f3f1f7;
+  --mute:#9d96aa;
+  --card:#13111a;
+  --line:#272235;
+  --accent:#a855f7;
+  --accent-soft:#251636;
 }
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;
+  transition:background .25s ease, color .25s ease;
+}
 
 /* STICKY NAVIGATION BAR */
 nav.topbar{
   position:sticky;
   top:0;
   z-index:50;
-  background:var(--card);
+  background:var(--bg);
   border-bottom:1px solid var(--line);
+  transition:background .25s ease, border-color .25s ease;
 }
 .nav-inner{
   max-width:1100px;
@@ -42,17 +55,23 @@ nav.topbar{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:16px;
+  gap:12px;
   flex-wrap:wrap;
 }
 .brand{
-  font:700 1.1rem/1 Georgia,"Times New Roman",serif;
+  font:700 1.15rem/1 Georgia,"Times New Roman",serif;
   color:var(--ink);
   text-decoration:none;
 }
+.nav-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
 .nav-links{
   display:flex;
-  gap:8px;
+  gap:4px;
   flex-wrap:wrap;
 }
 .nav-links a{
@@ -65,9 +84,24 @@ nav.topbar{
   transition:background .2s, color .2s;
 }
 .nav-links a:hover{
-  background:var(--bg);
-  color:var(--ink);
+  background:var(--accent-soft);
+  color:var(--accent);
 }
+
+/* THEME TOGGLE BUTTON */
+.theme-btn{
+  font:inherit;
+  font-size:.82rem;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid transparent;
+  padding:6px 13px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:opacity .2s, transform .15s;
+}
+.theme-btn:hover{opacity:.88}
 
 /* SHARED LAYOUT & SECTION HEADERS */
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
@@ -94,7 +128,7 @@ h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",
 }
 .avatar{
   width:160px;height:160px;border-radius:50%;
-  background:var(--line);border:2px solid var(--accent);
+  background:var(--bg-soft);border:3px solid var(--accent);
   overflow:hidden;display:grid;place-items:center;
   color:var(--mute);font-size:.8rem;text-align:center;
 }
@@ -105,24 +139,41 @@ h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",
   font-size:.85rem;font-weight:600;text-decoration:none;
   color:var(--ink);border:1px solid var(--line);background:var(--card);
   padding:7px 14px;border-radius:999px;
+  transition:border-color .2s, color .2s;
 }
-.pill-links a:hover{border-color:var(--accent)}
+.pill-links a:hover{
+  border-color:var(--accent);
+  color:var(--accent);
+}
+.pill-links a.primary-pill{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#ffffff;
+}
+.pill-links a.primary-pill:hover{opacity:.9;color:#ffffff}
 
-/* 2. PHOTOS SECTION (YOUR EXISTING GRID & FILTERS) */
+/* 2. PHOTOS SECTION */
 .tools{padding:0 0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools button,.tools input{
   font:inherit;border:1px solid var(--line);background:var(--card);
   color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;
 }
-.tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#ffffff}
 .tools input{cursor:text;flex:1;min-width:180px;border-radius:8px}
+.tools input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}
-a.card:hover h3{text-decoration:underline}
-.ph{aspect-ratio:3/2;background:var(--line);display:grid;place-items:center;color:var(--mute);font-size:.85rem;overflow:hidden}
+a.card{
+  display:flex;flex-direction:column;background:var(--card);
+  border:1px solid var(--line);color:inherit;text-decoration:none;
+  border-radius:6px;overflow:hidden;
+  transition:border-color .2s, transform .15s;
+}
+a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
+a.card:hover h3{color:var(--accent)}
+.ph{aspect-ratio:3/2;background:var(--bg-soft);display:grid;place-items:center;color:var(--mute);font-size:.85rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.txt{padding:12px 14px 16px}
-.txt h3{font:600 1.05rem/1.3 Georgia,serif;margin:0 0 6px}
+.txt{padding:14px 16px 18px}
+.txt h3{font:600 1.05rem/1.3 Georgia,serif;margin:0 0 6px;transition:color .2s}
 .meta{margin:0;color:var(--mute);font-size:.85rem}
 #empty{display:none;color:var(--mute);margin-top:12px}
 
@@ -130,19 +181,20 @@ a.card:hover h3{text-decoration:underline}
 .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
 .role-badge{
   display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
-  letter-spacing:.05em;color:var(--accent);background:var(--bg);
-  padding:3px 8px;border-radius:4px;margin-bottom:8px;
+  letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);
+  padding:4px 9px;border-radius:4px;margin-bottom:8px;
 }
 
 /* 4. WRITTEN STORIES SECTION */
 .story-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
 .story-card{
   background:var(--card);border:1px solid var(--line);padding:20px;
-  display:flex;flex-direction:column;justify-content:space-between;
-  text-decoration:none;color:inherit;
+  border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;
+  text-decoration:none;color:inherit;transition:border-color .2s, transform .15s;
 }
-.story-card:hover h3{text-decoration:underline}
-.story-card h3{font:700 1.15rem/1.3 Georgia,serif;margin:6px 0 10px}
+.story-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.story-card:hover h3{color:var(--accent)}
+.story-card h3{font:700 1.15rem/1.3 Georgia,serif;margin:6px 0 10px;transition:color .2s}
 .story-excerpt{font-size:.92rem;color:var(--mute);margin:0 0 14px}
 
 /* 5. OTHER JOURNALISM / MULTIMEDIA OUTPUTS */
@@ -164,12 +216,15 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
 <nav class="topbar" aria-label="Portfolio sections">
   <div class="nav-inner">
     <a href="#about" class="brand">Jovin Leron</a>
-    <div class="nav-links">
-      <a href="#about">About Me</a>
-      <a href="#photos">Photos</a>
-      <a href="#videos">Videos</a>
-      <a href="#written">Written Stories</a>
-      <a href="#multimedia">Multimedia</a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about">About Me</a>
+        <a href="#photos">Photos</a>
+        <a href="#videos">Videos</a>
+        <a href="#written">Written Stories</a>
+        <a href="#multimedia">Multimedia</a>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark or light mode">🌙 Dark</button>
     </div>
   </div>
 </nav>
@@ -189,7 +244,7 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
           I am a Bicol-based multimedia journalist, photojournalist, and 4th-year Journalism student at Bicol University. Currently serving with <strong>Budyong Online</strong>, my work spans photojournalism, video production, investigative and feature writing, and digital storytelling across the Bicol region.
         </p>
         <div class="pill-links">
-          <a href="#photos">Photos (54)</a>
+          <a href="#photos" class="primary-pill">Photos (54)</a>
           <a href="#videos">Videos</a>
           <a href="#written">Written Stories</a>
           <a href="#multimedia">Other Outputs</a>
@@ -252,6 +307,29 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
 </footer>
 
 <script>
+/* =========================================================
+   LIGHT / DARK MODE TOGGLE (DEFAULTS TO CLEAN WHITE)
+   ========================================================= */
+var themeBtn = document.getElementById("themeToggle");
+var savedTheme = localStorage.getItem("portfolio-theme") || "light";
+
+function applyTheme(theme) {
+  if (theme === "dark") {
+    document.documentElement.setAttribute("data-theme", "dark");
+    themeBtn.textContent = "☀️ Light";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    themeBtn.textContent = "🌙 Dark";
+  }
+  localStorage.setItem("portfolio-theme", theme);
+}
+applyTheme(savedTheme);
+
+themeBtn.onclick = function() {
+  var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  applyTheme(current === "dark" ? "light" : "dark");
+};
+
 /* =========================================================
    1. PHOTOS DATA (YOUR 54 FACEBOOK POSTS)
    ========================================================= */
@@ -338,7 +416,7 @@ var MULTIMEDIA = [
 ];
 
 /* =========================================================
-   RENDER FUNCTIONS (NO NEED TO EDIT BELOW THIS LINE)
+   RENDER FUNCTIONS
    ========================================================= */
 var grid=document.getElementById("grid"),tools=document.getElementById("tools"),
     q=document.getElementById("q"),empty=document.getElementById("empty"),cat="All";
