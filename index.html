@@ -3,55 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jovin Leron – Photojournalism</title>
+<title>Jovin Leron – Multimedia Journalist & Photojournalist</title>
 <style>
-:root{--bg:#e8ebee;--ink:#14181c;--mute:#5b6670;--card:#fff;--line:#c9d0d6;--accent:#1f3a5f}
-@media (prefers-color-scheme:dark){:root{--bg:#12161a;--ink:#eef1f3;--mute:#9aa6b0;--card:#1b2127;--line:#2c353d;--accent:#8fb4e3}}
+:root{
+  --bg:#e8ebee;
+  --ink:#14181c;
+  --mute:#5b6670;
+  --card:#fff;
+  --line:#c9d0d6;
+  --accent:#1f3a5f;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#12161a;
+    --ink:#eef1f3;
+    --mute:#9aa6b0;
+    --card:#1b2127;
+    --line:#2c353d;
+    --accent:#8fb4e3;
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{max-width:1100px;margin:0 auto;padding:56px 20px 24px}
-h1{font:700 clamp(2.4rem,7vw,4.6rem)/1 Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.02em}
-header p{max-width:52ch;margin:0;color:var(--mute)}
-.tools{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tools button,.tools input{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* STICKY NAVIGATION BAR */
+nav.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1100px;
+  margin:0 auto;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.brand{
+  font:700 1.1rem/1 Georgia,"Times New Roman",serif;
+  color:var(--ink);
+  text-decoration:none;
+}
+.nav-links{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.nav-links a{
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--mute);
+  text-decoration:none;
+  padding:6px 12px;
+  border-radius:999px;
+  transition:background .2s, color .2s;
+}
+.nav-links a:hover{
+  background:var(--bg);
+  color:var(--ink);
+}
+
+/* SHARED LAYOUT & SECTION HEADERS */
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.sec-header{margin-bottom:24px}
+.eyebrow{
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  font-size:.75rem;
+  font-weight:700;
+  color:var(--accent);
+  margin:0 0 6px;
+}
+h1{font:700 clamp(2.2rem,6vw,4rem)/1.05 Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.02em}
+h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px}
+.sec-desc{margin:0;color:var(--mute);max-width:60ch}
+
+/* 1. ABOUT ME SECTION */
+.about-grid{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  gap:32px;
+  align-items:center;
+}
+.avatar{
+  width:160px;height:160px;border-radius:50%;
+  background:var(--line);border:2px solid var(--accent);
+  overflow:hidden;display:grid;place-items:center;
+  color:var(--mute);font-size:.8rem;text-align:center;
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.about-bio{max-width:64ch;margin:0 0 18px}
+.pill-links{display:flex;gap:10px;flex-wrap:wrap}
+.pill-links a{
+  font-size:.85rem;font-weight:600;text-decoration:none;
+  color:var(--ink);border:1px solid var(--line);background:var(--card);
+  padding:7px 14px;border-radius:999px;
+}
+.pill-links a:hover{border-color:var(--accent)}
+
+/* 2. PHOTOS SECTION (YOUR EXISTING GRID & FILTERS) */
+.tools{padding:0 0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools button,.tools input{
+  font:inherit;border:1px solid var(--line);background:var(--card);
+  color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;
+}
 .tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-.tools input{cursor:text;flex:1;min-width:160px;border-radius:8px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-main{max-width:1100px;margin:0 auto;padding:8px 20px 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.tools input{cursor:text;flex:1;min-width:180px;border-radius:8px}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
 a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none}
-a.card:hover h2{text-decoration:underline}
+a.card:hover h3{text-decoration:underline}
 .ph{aspect-ratio:3/2;background:var(--line);display:grid;place-items:center;color:var(--mute);font-size:.85rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .txt{padding:12px 14px 16px}
-h2{font:600 1.05rem/1.3 Georgia,serif;margin:0 0 6px}
+.txt h3{font:600 1.05rem/1.3 Georgia,serif;margin:0 0 6px}
 .meta{margin:0;color:var(--mute);font-size:.85rem}
-#empty{display:none;max-width:1100px;margin:0 auto;padding:0 20px;color:var(--mute)}
-footer{max-width:1100px;margin:0 auto;padding:0 20px 48px;color:var(--mute);font-size:.85rem}
+#empty{display:none;color:var(--mute);margin-top:12px}
+
+/* 3. VIDEOS SECTION */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.role-badge{
+  display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:.05em;color:var(--accent);background:var(--bg);
+  padding:3px 8px;border-radius:4px;margin-bottom:8px;
+}
+
+/* 4. WRITTEN STORIES SECTION */
+.story-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+.story-card{
+  background:var(--card);border:1px solid var(--line);padding:20px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  text-decoration:none;color:inherit;
+}
+.story-card:hover h3{text-decoration:underline}
+.story-card h3{font:700 1.15rem/1.3 Georgia,serif;margin:6px 0 10px}
+.story-excerpt{font-size:.92rem;color:var(--mute);margin:0 0 14px}
+
+/* 5. OTHER JOURNALISM / MULTIMEDIA OUTPUTS */
+.multi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+
+/* FOOTER */
+footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:640px){
+  .about-grid{grid-template-columns:1fr;text-align:center;gap:20px}
+  .avatar{margin:0 auto;width:130px;height:130px}
+  .pill-links{justify-content:center}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>Jovin Leron</h1>
-  <p>Photojournalist for Budyong Online. Every photo links to the published post on Facebook.</p>
-</header>
 
-<div class="tools" id="tools" role="group" aria-label="Filter stories">
-  <input id="q" type="search" placeholder="Search headlines" aria-label="Search headlines">
+<!-- TOP NAVIGATION -->
+<nav class="topbar" aria-label="Portfolio sections">
+  <div class="nav-inner">
+    <a href="#about" class="brand">Jovin Leron</a>
+    <div class="nav-links">
+      <a href="#about">About Me</a>
+      <a href="#photos">Photos</a>
+      <a href="#videos">Videos</a>
+      <a href="#written">Written Stories</a>
+      <a href="#multimedia">Multimedia</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- SECTION 1: ABOUT ME -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="avatar">
+        <img src="images/profile.jpg" alt="Jovin Leron" onerror="this.style.display='none'; this.parentElement.textContent='Add profile.jpg';">
+      </div>
+      <div>
+        <p class="eyebrow">About Me • Multimedia Journalist</p>
+        <h1>Jovin Leron</h1>
+        <p class="about-bio">
+          I am a Bicol-based multimedia journalist, photojournalist, and 4th-year Journalism student at Bicol University. Currently serving with <strong>Budyong Online</strong>, my work spans photojournalism, video production, investigative and feature writing, and digital storytelling across the Bicol region.
+        </p>
+        <div class="pill-links">
+          <a href="#photos">Photos (54)</a>
+          <a href="#videos">Videos</a>
+          <a href="#written">Written Stories</a>
+          <a href="#multimedia">Other Outputs</a>
+          <a href="mailto:your.email@example.com">Contact / Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PHOTOS -->
+  <section id="photos">
+    <div class="sec-header">
+      <p class="eyebrow">01 • Visual Journalism</p>
+      <h2 class="sec-title">Photos</h2>
+      <p class="sec-desc">Photojournalism works published on Budyong Online. Click any card to view the original Facebook post.</p>
+    </div>
+
+    <div class="tools" id="tools" role="group" aria-label="Filter stories">
+      <input id="q" type="search" placeholder="Search photo headlines..." aria-label="Search photo headlines">
+    </div>
+    <div class="photo-grid" id="grid"></div>
+    <p id="empty">No photos match. Try another word or category.</p>
+  </section>
+
+  <!-- SECTION 3: VIDEOS -->
+  <section id="videos">
+    <div class="sec-header">
+      <p class="eyebrow">02 • Broadcast & Documentary</p>
+      <h2 class="sec-title">Videos</h2>
+      <p class="sec-desc">Video reports, mini-documentaries, and reels videographed, edited, and directed.</p>
+    </div>
+    <div class="video-grid" id="video-grid"></div>
+  </section>
+
+  <!-- SECTION 4: WRITTEN STORIES -->
+  <section id="written">
+    <div class="sec-header">
+      <p class="eyebrow">03 • Print & Digital Articles</p>
+      <h2 class="sec-title">Written Stories</h2>
+      <p class="sec-desc">News reports, profiles, and in-depth feature articles written for student and regional publications.</p>
+    </div>
+    <div class="story-list" id="story-list"></div>
+  </section>
+
+  <!-- SECTION 5: OTHER JOURNALISM OUTPUTS (MULTIMEDIA) -->
+  <section id="multimedia" style="border-bottom:none;">
+    <div class="sec-header">
+      <p class="eyebrow">04 • Special Projects</p>
+      <h2 class="sec-title">Other Journalism Outputs</h2>
+      <p class="sec-desc">Web portals, editorial layouts, interactive stories, and collaborative multimedia projects.</p>
+    </div>
+    <div class="multi-grid" id="multi-grid"></div>
+  </section>
+
 </div>
-<main id="grid"></main>
-<p id="empty">No stories match. Try another word or category.</p>
-<footer>Photos © Jovin Leron. Stories © Budyong Online.</footer>
+
+<footer>
+  <span>© 2026 Jovin Leron. All rights reserved.</span>
+  <span>Bicol University • Budyong Online • Pamana</span>
+</footer>
 
 <script>
-/* HOW TO EDIT:
-   For each story, fill in title, date (e.g. "Mar 2026"), and cat (category).
-   Put the photo in the images/ folder and name it as in "img" (default images/01.jpg).
-   Stories with no image show a grey box until you add one. */
+/* =========================================================
+   1. PHOTOS DATA (YOUR 54 FACEBOOK POSTS)
+   ========================================================= */
 var B="https://www.facebook.com/share/";
 var S=[
 [1,"p/1MyYHCAQo8/"],[2,"p/1FhHgo7qGX/"],[3,"p/1QTNuUttqE/"],
 [5,"p/14zwiDmJzBQ/"],[6,"p/19pw1wGhvp/"],[7,"p/16RuV6JsKMq/"],[8,"p/1A8KuQvBwy/"],
-[9,"1dTno3cSXr/"], /* #9 has no /p/ — check this link */
+[9,"1dTno3cSXr/"],
 [10,"p/19seveasFu/"],[11,"p/1JEnQJKz7W/"],[12,"p/19aEayCA49/"],[13,"p/1CSoGFS7Pb/"],
 [14,"p/1EKa2HZJ8g/"],[15,"p/1EeMHprWLj/"],[17,"p/18Xhr7WtZN/"],[18,"p/18gzobwtbK/"],
 [19,"p/17YkrSS3tV/"],[20,"p/1C5rEL5Zqf/"],[21,"p/1Jagggwiiy/"],[22,"p/1CouRuKrKL/"],
@@ -69,6 +277,69 @@ var S=[
   return {title:"Story "+id+" (add headline)",date:"",cat:"Uncategorized",img:"images/"+id+".jpg",url:B+r[1]};
 });
 
+/* =========================================================
+   2. VIDEOS DATA (EDIT YOUR VIDEO OUTPUTS HERE)
+   ========================================================= */
+var VIDEOS = [
+  {
+    title: "Sample Video Report / Mini-Documentary Title",
+    role: "Videographed • Edited • Directed",
+    date: "2026 • Budyong Online",
+    thumb: "images/video-01.jpg",
+    url: "https://www.facebook.com/"
+  },
+  {
+    title: "Add Another Video Production Title Here",
+    role: "Videographed • Edited",
+    date: "2026 • Special Coverage",
+    thumb: "images/video-02.jpg",
+    url: "https://www.facebook.com/"
+  }
+];
+
+/* =========================================================
+   3. WRITTEN STORIES DATA (EDIT YOUR ARTICLES HERE)
+   ========================================================= */
+var STORIES = [
+  {
+    title: "Add Your Feature or News Article Headline Here",
+    outlet: "Budyong Online • Feature",
+    date: "2026",
+    excerpt: "Write a short 1–2 sentence summary or lead of your written story so editors and readers know what the article is about.",
+    url: "https://www.facebook.com/"
+  },
+  {
+    title: "Second Written Story Headline",
+    outlet: "Pamana • Culture",
+    date: "2026",
+    excerpt: "A brief summary of your reporting, interviews, and key angle for this piece.",
+    url: "https://ang-pamana.github.io/pamana/"
+  }
+];
+
+/* =========================================================
+   4. OTHER JOURNALISM / MULTIMEDIA OUTPUTS
+   ========================================================= */
+var MULTIMEDIA = [
+  {
+    title: "Pamana — Bicol Regional Cultural Portal",
+    role: "Web Development • Editorial Design",
+    date: "2026 • Bicol University Journalism",
+    thumb: "images/multi-pamana.jpg",
+    url: "https://ang-pamana.github.io/pamana/"
+  },
+  {
+    title: "Add Infographic, Podcast, or Publication Layout",
+    role: "Layout & Multimedia Production",
+    date: "2026",
+    thumb: "images/multi-02.jpg",
+    url: "https://www.facebook.com/"
+  }
+];
+
+/* =========================================================
+   RENDER FUNCTIONS (NO NEED TO EDIT BELOW THIS LINE)
+   ========================================================= */
 var grid=document.getElementById("grid"),tools=document.getElementById("tools"),
     q=document.getElementById("q"),empty=document.getElementById("empty"),cat="All";
 
@@ -78,31 +349,61 @@ if(cats.length>2){
   cats.forEach(function(c){
     var b=document.createElement("button");
     b.textContent=c;b.setAttribute("aria-pressed",c==="All");
-    b.onclick=function(){cat=c;[].forEach.call(tools.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});render()};
+    b.onclick=function(){cat=c;[].forEach.call(tools.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});renderPhotos()};
     tools.insertBefore(b,q);
   });
 }
 
-function render(){
+function makeThumbCard(item, badgeText, metaText, fallbackLabel){
+  var a=document.createElement("a");a.className="card";a.href=item.url;a.target="_blank";a.rel="noopener";
+  var ph=document.createElement("div");ph.className="ph";
+  var im=new Image();im.alt=item.title;im.loading="lazy";im.src=item.thumb || item.img;
+  im.onload=function(){ph.textContent="";ph.appendChild(im)};
+  ph.textContent=fallbackLabel;
+  var tx=document.createElement("div");tx.className="txt";
+  if(badgeText){
+    var bg=document.createElement("span");bg.className="role-badge";bg.textContent=badgeText;
+    tx.appendChild(bg);
+  }
+  var h=document.createElement("h3");h.textContent=item.title;
+  var m=document.createElement("p");m.className="meta";m.textContent=metaText;
+  tx.appendChild(h);tx.appendChild(m);a.appendChild(ph);a.appendChild(tx);
+  return a;
+}
+
+function renderPhotos(){
   var t=q.value.toLowerCase(),n=0;
   grid.innerHTML="";
   S.forEach(function(s){
     if((cat!=="All"&&s.cat!==cat)||(t&&s.title.toLowerCase().indexOf(t)<0))return;
     n++;
-    var a=document.createElement("a");a.className="card";a.href=s.url;a.target="_blank";a.rel="noopener";
-    var ph=document.createElement("div");ph.className="ph";
-    var im=new Image();im.alt=s.title;im.loading="lazy";im.src=s.img;
-    im.onload=function(){ph.textContent="";ph.appendChild(im)};
-    ph.textContent="Photo coming soon";
-    var tx=document.createElement("div");tx.className="txt";
-    var h=document.createElement("h2");h.textContent=s.title;
-    var m=document.createElement("p");m.className="meta";
-    m.textContent=[s.date,s.cat!=="Uncategorized"?s.cat:""].filter(Boolean).join(" | ")||"Published on Facebook";
-    tx.appendChild(h);tx.appendChild(m);a.appendChild(ph);a.appendChild(tx);grid.appendChild(a);
+    var meta=[s.date,s.cat!=="Uncategorized"?s.cat:""].filter(Boolean).join(" | ")||"Published on Facebook";
+    grid.appendChild(makeThumbCard(s, "", meta, "Photo coming soon"));
   });
   empty.style.display=n?"none":"block";
 }
-q.oninput=render;render();
+q.oninput=renderPhotos;
+renderPhotos();
+
+// Render Videos
+var vGrid=document.getElementById("video-grid");
+VIDEOS.forEach(function(v){
+  vGrid.appendChild(makeThumbCard(v, v.role, v.date, "Video thumbnail"));
+});
+
+// Render Written Stories
+var sList=document.getElementById("story-list");
+STORIES.forEach(function(st){
+  var a=document.createElement("a");a.className="story-card";a.href=st.url;a.target="_blank";a.rel="noopener";
+  a.innerHTML='<div><p class="eyebrow" style="margin:0">'+st.outlet+'</p><h3>'+st.title+'</h3><p class="story-excerpt">'+st.excerpt+'</p></div><p class="meta">'+st.date+' → Read article</p>';
+  sList.appendChild(a);
+});
+
+// Render Multimedia
+var mGrid=document.getElementById("multi-grid");
+MULTIMEDIA.forEach(function(mu){
+  mGrid.appendChild(makeThumbCard(mu, mu.role, mu.date, "Project preview"));
+});
 </script>
 </body>
 </html>
