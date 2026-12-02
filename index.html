@@ -153,15 +153,6 @@ h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",
 .pill-links a.primary-pill:hover{opacity:.9;color:#ffffff}
 
 /* 2. PHOTOS FOLDER SECTION */
-.tools{padding:0 0 22px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tools button,.tools input{
-  font:inherit;border:1px solid var(--line);background:var(--card);
-  color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;
-}
-.tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#ffffff}
-.tools input{cursor:text;flex:1;min-width:180px;border-radius:8px}
-.tools input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-
 .folders-wrap{
   display:flex;
   flex-direction:column;
@@ -250,7 +241,6 @@ a.card:hover h4{color:var(--accent)}
   background:var(--accent);
   color:#ffffff;
 }
-#empty{display:none;color:var(--mute);margin-top:12px}
 
 /* 3. VIDEOS SECTION */
 .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
@@ -339,11 +329,7 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
       <p class="sec-desc">Organized by category folders. Showing 5 featured frames per folder—click <strong>View more</strong> to expand each archive.</p>
     </div>
 
-    <div class="tools" id="tools" role="group" aria-label="Filter folders">
-      <input id="q" type="search" placeholder="Search folder (Sports, Bicol News)..." aria-label="Search folder">
-    </div>
     <div class="folders-wrap" id="folders-wrap"></div>
-    <p id="empty">No folders match. Try another word or category.</p>
   </section>
 
   <!-- SECTION 3: VIDEOS -->
@@ -537,27 +523,7 @@ var MULTIMEDIA = [
    RENDER FUNCTIONS
    ========================================================= */
 var foldersWrap = document.getElementById("folders-wrap"),
-    tools = document.getElementById("tools"),
-    q = document.getElementById("q"),
-    empty = document.getElementById("empty"),
-    activeFolder = "All",
     expandedFolders = {};
-
-// Build Category Filter Pills
-var filterNames = ["All"].concat(FOLDERS.map(function(f){ return f.name; }));
-filterNames.forEach(function(name){
-  var b = document.createElement("button");
-  b.textContent = name;
-  b.setAttribute("aria-pressed", name === "All");
-  b.onclick = function(){
-    activeFolder = name;
-    [].forEach.call(tools.querySelectorAll("button"), function(x){
-      x.setAttribute("aria-pressed", x === b);
-    });
-    renderFolders();
-  };
-  tools.insertBefore(b, q);
-});
 
 function makePhotoCard(folderName, item){
   var a = document.createElement("a");
@@ -591,17 +557,9 @@ function makePhotoCard(folderName, item){
 }
 
 function renderFolders(){
-  var term = q.value.toLowerCase().trim();
-  var shownCount = 0;
   foldersWrap.innerHTML = "";
 
   FOLDERS.forEach(function(folder){
-    if ((activeFolder !== "All" && folder.name !== activeFolder) ||
-        (term && folder.name.toLowerCase().indexOf(term) < 0)) {
-      return;
-    }
-    shownCount++;
-
     var box = document.createElement("div");
     box.className = "folder-box";
 
@@ -646,11 +604,8 @@ function renderFolders(){
 
     foldersWrap.appendChild(box);
   });
-
-  empty.style.display = shownCount ? "none" : "block";
 }
 
-q.oninput = renderFolders;
 renderFolders();
 
 // Helper for Videos & Multimedia cards
