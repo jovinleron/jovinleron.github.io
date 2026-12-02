@@ -520,7 +520,7 @@ var MULTIMEDIA = [
 ];
 
 /* =========================================================
-   RENDER FUNCTIONS
+   RENDER FUNCTIONS (WITH AUTO EXTENSION FALLBACK)
    ========================================================= */
 var foldersWrap = document.getElementById("folders-wrap"),
     expandedFolders = {};
@@ -534,12 +534,31 @@ function makePhotoCard(folderName, item){
 
   var ph = document.createElement("div");
   ph.className = "ph";
-  var im = new Image();
+
+  var im = document.createElement("img");
   im.alt = folderName;
   im.loading = "lazy";
-  im.src = item.img || ("images/" + item.id + ".jpg");
-  im.onload = function(){ ph.textContent = ""; ph.appendChild(im); };
-  ph.textContent = "Photo coming soon";
+
+  var base = "images/" + item.id;
+  var candidates = item.img ? [item.img] : [
+    base + ".jpg",
+    base + ".JPG",
+    base + ".jpeg",
+    base + ".png",
+    base + ".jpg.jpg"
+  ];
+  var idx = 0;
+  im.src = candidates[idx];
+  im.onerror = function(){
+    idx++;
+    if (idx < candidates.length) {
+      im.src = candidates[idx];
+    } else {
+      im.style.display = "none";
+      ph.textContent = "Photo coming soon";
+    }
+  };
+  ph.appendChild(im);
 
   var tx = document.createElement("div");
   tx.className = "txt";
@@ -612,9 +631,9 @@ renderFolders();
 function makeThumbCard(item, badgeText, metaText, fallbackLabel){
   var a=document.createElement("a");a.className="card";a.href=item.url;a.target="_blank";a.rel="noopener";
   var ph=document.createElement("div");ph.className="ph";
-  var im=new Image();im.alt=item.title;im.loading="lazy";im.src=item.thumb || item.img;
-  im.onload=function(){ph.textContent="";ph.appendChild(im)};
-  ph.textContent=fallbackLabel;
+  var im=document.createElement("img");im.alt=item.title;im.loading="lazy";im.src=item.thumb || item.img;
+  im.onerror=function(){im.style.display="none";ph.textContent=fallbackLabel;};
+  ph.appendChild(im);
   var tx=document.createElement("div");tx.className="txt";
   if(badgeText){
     var bg=document.createElement("span");bg.className="role-badge";bg.textContent=badgeText;
