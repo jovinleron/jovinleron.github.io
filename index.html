@@ -152,8 +152,8 @@ h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",
 }
 .pill-links a.primary-pill:hover{opacity:.9;color:#ffffff}
 
-/* 2. PHOTOS SECTION */
-.tools{padding:0 0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 2. PHOTOS FOLDER SECTION */
+.tools{padding:0 0 22px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools button,.tools input{
   font:inherit;border:1px solid var(--line);background:var(--card);
   color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;
@@ -161,24 +161,100 @@ h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",
 .tools button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#ffffff}
 .tools input{cursor:text;flex:1;min-width:180px;border-radius:8px}
 .tools input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+
+.folders-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+.folder-box{
+  background:var(--bg-soft);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px;
+}
+.folder-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:18px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--line);
+}
+.folder-title-group{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.folder-icon{
+  width:34px;
+  height:34px;
+  border-radius:8px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  display:grid;
+  place-items:center;
+  font-size:1.05rem;
+}
+.folder-head h3{
+  font:700 1.2rem/1.2 Georgia,serif;
+  margin:0;
+}
+.folder-count{
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--accent);
+  background:var(--accent-soft);
+  padding:4px 11px;
+  border-radius:999px;
+}
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:14px;
+}
 a.card{
   display:flex;flex-direction:column;background:var(--card);
   border:1px solid var(--line);color:inherit;text-decoration:none;
-  border-radius:6px;overflow:hidden;
+  border-radius:8px;overflow:hidden;
   transition:border-color .2s, transform .15s;
 }
 a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-a.card:hover h3{color:var(--accent)}
-.ph{aspect-ratio:3/2;background:var(--bg-soft);display:grid;place-items:center;color:var(--mute);font-size:.85rem;overflow:hidden}
+a.card:hover h4{color:var(--accent)}
+.ph{aspect-ratio:3/2;background:var(--card);border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:.82rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.txt{padding:14px 16px 18px}
-.txt h3{font:600 1.05rem/1.3 Georgia,serif;margin:0 0 6px;transition:color .2s}
-.meta{margin:0;color:var(--mute);font-size:.85rem}
+.txt{padding:11px 13px 13px}
+.txt h4{font:600 .95rem/1.3 Georgia,serif;margin:0 0 4px;transition:color .2s}
+.meta{margin:0;color:var(--mute);font-size:.8rem}
+
+.folder-footer{
+  margin-top:16px;
+  display:flex;
+  justify-content:center;
+}
+.view-more-btn{
+  font:inherit;
+  font-size:.85rem;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--card);
+  border:1px solid var(--accent);
+  padding:8px 20px;
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .2s, color .2s;
+}
+.view-more-btn:hover{
+  background:var(--accent);
+  color:#ffffff;
+}
 #empty{display:none;color:var(--mute);margin-top:12px}
 
 /* 3. VIDEOS SECTION */
 .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.txt h3{font:600 1.05rem/1.3 Georgia,serif;margin:0 0 6px;transition:color .2s}
 .role-badge{
   display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
   letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);
@@ -207,6 +283,7 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
   .about-grid{grid-template-columns:1fr;text-align:center;gap:20px}
   .avatar{margin:0 auto;width:130px;height:130px}
   .pill-links{justify-content:center}
+  .folder-box{padding:16px}
 }
 </style>
 </head>
@@ -235,16 +312,16 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
   <section id="about">
     <div class="about-grid">
       <div class="avatar">
-        <img src="IMG_20261201_214324.jpg" alt="Jovin Leron" onerror="this.style.display='none'; this.parentElement.textContent='Add profile photo';">
+        <img src="IMG_20261201_214324.jpg" alt="Jovin Leron" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/IMG_20261201_214324.jpg';}else{this.style.display='none';this.parentElement.textContent='Add profile photo';}">
       </div>
       <div>
-        <p class="eyebrow">Visual & Multimedia Journalist</p>
+        <p class="eyebrow">About Me • Visual & Multimedia Journalist</p>
         <h1>Jovin Leron</h1>
         <p class="about-bio">
-          I am a Bicol-based multimedia journalist, photojournalist, and 4th-year Journalism student at Bicol University. Currently serving with Budyong Online, my work spans photojournalism, video production, and digital storytelling across the Bicol region.
+          I am a journalism student at Bicol University with hands-on experience in photojournalism, videography, video editing, broadcast coverage, and news writing. I cover campus and community events through multimedia storytelling grounded in truth and public service, with a career focus on visual journalism and multimedia production.
         </p>
         <div class="pill-links">
-          <a href="#photos" class="primary-pill">Photos (54)</a>
+          <a href="#photos" class="primary-pill">Photos (44)</a>
           <a href="#videos">Videos</a>
           <a href="#written">Written Stories</a>
           <a href="#multimedia">Other Outputs</a>
@@ -254,19 +331,19 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
     </div>
   </section>
 
-  <!-- SECTION 2: PHOTOS -->
+  <!-- SECTION 2: PHOTOS (GROUPED BY CATEGORY FOLDERS) -->
   <section id="photos">
     <div class="sec-header">
       <p class="eyebrow">01 • Visual Journalism</p>
       <h2 class="sec-title">Photos</h2>
-      <p class="sec-desc">Photojournalism works published on Budyong Online. Click any card to view the original Facebook post.</p>
+      <p class="sec-desc">Organized by category folders. Showing 5 featured frames per folder—click <strong>View more</strong> to expand each archive.</p>
     </div>
 
-    <div class="tools" id="tools" role="group" aria-label="Filter stories">
-      <input id="q" type="search" placeholder="Search photo headlines..." aria-label="Search photo headlines">
+    <div class="tools" id="tools" role="group" aria-label="Filter folders">
+      <input id="q" type="search" placeholder="Search folder (Sports, Bicol News)..." aria-label="Search folder">
     </div>
-    <div class="photo-grid" id="grid"></div>
-    <p id="empty">No photos match. Try another word or category.</p>
+    <div class="folders-wrap" id="folders-wrap"></div>
+    <p id="empty">No folders match. Try another word or category.</p>
   </section>
 
   <!-- SECTION 3: VIDEOS -->
@@ -331,29 +408,70 @@ themeBtn.onclick = function() {
 };
 
 /* =========================================================
-   1. PHOTOS DATA (YOUR 54 FACEBOOK POSTS)
+   1. PHOTOS DATA (44 UNIQUE LINKS ORGANIZED IN FOLDERS)
    ========================================================= */
-var B="https://www.facebook.com/share/";
-var S=[
-[1,"p/1MyYHCAQo8/"],[2,"p/1FhHgo7qGX/"],[3,"p/1QTNuUttqE/"],
-[5,"p/14zwiDmJzBQ/"],[6,"p/19pw1wGhvp/"],[7,"p/16RuV6JsKMq/"],[8,"p/1A8KuQvBwy/"],
-[9,"1dTno3cSXr/"],
-[10,"p/19seveasFu/"],[11,"p/1JEnQJKz7W/"],[12,"p/19aEayCA49/"],[13,"p/1CSoGFS7Pb/"],
-[14,"p/1EKa2HZJ8g/"],[15,"p/1EeMHprWLj/"],[17,"p/18Xhr7WtZN/"],[18,"p/18gzobwtbK/"],
-[19,"p/17YkrSS3tV/"],[20,"p/1C5rEL5Zqf/"],[21,"p/1Jagggwiiy/"],[22,"p/1CouRuKrKL/"],
-[23,"p/18j9gnd6c7/"],[24,"p/198xv7EvR9/"],[25,"p/1RZNUa1jJj/"],[26,"p/1BkBwzYjf3/"],
-[27,"p/1BKSr54Anm/"],[28,"p/18jMV2drrE/"],[29,"p/19Lw9dTG9c/"],[30,"p/1Duz3vdLHB/"],
-[31,"p/197bvppLSc/"],[32,"p/1DsTHwWfEM/"],[33,"p/1DD8GEQbaK/"],[34,"p/1Lu2DcTw9y/"],
-[35,"p/1HwiA9ymJp/"],[36,"p/19R6eevehK/"],[37,"p/1GpSykbdwt/"],[38,"p/19MTHkgLj6/"],
-[39,"p/1GiBAiSLcp/"],[40,"p/1J61fQadLB/"],[41,"p/1AAz5bsrfD/"],[42,"p/19rJvrnxBJ/"],
-[43,"p/19wLiDPKYG/"],[44,"p/1cfLjzQj3K/"],[45,"p/1JQAaDpMvm/"],[46,"p/1UvJ19vJ5V/"],
-[47,"p/1KJocLwQ6f/"],[48,"p/18B8YNUCAp/"],[49,"p/1DpjEaq1j5/"],[50,"p/1E6ffnsJaW/"],
-[51,"p/1AX4XEY9db/"],[52,"p/1F7whAp2AK/"],[53,"p/1Dhx6UGVQz/"],[54,"p/1Fxw4HHQZ6/"],
-[55,"p/1CaNwvAU97/"],[56,"p/1CNQfvScy1/"]
-].map(function(r){
-  var id=("0"+r[0]).slice(-2);
-  return {title:"Story "+id+" (add headline)",date:"",cat:"Uncategorized",img:"images/"+id+".jpg",url:B+r[1]};
-});
+var B = "https://www.facebook.com/share/";
+var FOLDERS = [
+  {
+    name: "Sports",
+    items: [
+      { id: "s01", link: "p/1CNQfvScy1/" },
+      { id: "s02", link: "p/18jMV2drrE/" },
+      { id: "s03", link: "p/19Lw9dTG9c/" },
+      { id: "s04", link: "p/1Duz3vdLHB/" },
+      { id: "s05", link: "p/19pw1wGhvp/" },
+      { id: "s06", link: "p/1CSoGFS7Pb/" },
+      { id: "s07", link: "p/1EeMHprWLj/" },
+      { id: "s08", link: "p/197bvppLSc/" },
+      { id: "s09", link: "p/19rJvrnxBJ/" },
+      { id: "s10", link: "p/1AX4XEY9db/" }
+    ]
+  },
+  {
+    name: "University & College Events",
+    items: [
+      { id: "u01", link: "p/19aEayCA49/" },
+      { id: "u02", link: "p/1MyYHCAQo8/" },
+      { id: "u03", link: "p/1FhHgo7qGX/" },
+      { id: "u04", link: "p/1QTNuUttqE/" },
+      { id: "u05", link: "p/1Dhx6UGVQz/" },
+      { id: "u06", link: "p/1CaNwvAU97/" },
+      { id: "u07", link: "p/1AAz5bsrfD/" },
+      { id: "u08", link: "p/19MTHkgLj6/" },
+      { id: "u09", link: "p/19R6eevehK/" },
+      { id: "u10", link: "p/1Jagggwiiy/" },
+      { id: "u11", link: "p/19seveasFu/" },
+      { id: "u12", link: "p/1DD8GEQbaK/" },
+      { id: "u13", link: "p/1HwiA9ymJp/" },
+      { id: "u14", link: "p/1GiBAiSLcp/" },
+      { id: "u15", link: "p/1J61fQadLB/" },
+      { id: "u16", link: "p/1E6ffnsJaW/" },
+      { id: "u17", link: "p/1DsTHwWfEM/" },
+      { id: "u18", link: "p/1BkBwzYjf3/" },
+      { id: "u19", link: "p/14zwiDmJzBQ/" },
+      { id: "u20", link: "p/1A8KuQvBwy/" },
+      { id: "u21", link: "1dTno3cSXr/" },
+      { id: "u22", link: "p/1JEnQJKz7W/" },
+      { id: "u23", link: "p/1BKSr54Anm/" },
+      { id: "u24", link: "p/1Lu2DcTw9y/" }
+    ]
+  },
+  {
+    name: "Bicol News",
+    items: [
+      { id: "b01", link: "p/1EKa2HZJ8g/" },
+      { id: "b02", link: "p/16RuV6JsKMq/" },
+      { id: "b03", link: "p/18Xhr7WtZN/" },
+      { id: "b04", link: "p/17YkrSS3tV/" },
+      { id: "b05", link: "p/1C5rEL5Zqf/" },
+      { id: "b06", link: "p/1CouRuKrKL/" },
+      { id: "b07", link: "p/18j9gnd6c7/" },
+      { id: "b08", link: "p/198xv7EvR9/" },
+      { id: "b09", link: "p/1RZNUa1jJj/" },
+      { id: "b10", link: "p/19wLiDPKYG/" }
+    ]
+  }
+];
 
 /* =========================================================
    2. VIDEOS DATA (EDIT YOUR VIDEO OUTPUTS HERE)
@@ -418,20 +536,124 @@ var MULTIMEDIA = [
 /* =========================================================
    RENDER FUNCTIONS
    ========================================================= */
-var grid=document.getElementById("grid"),tools=document.getElementById("tools"),
-    q=document.getElementById("q"),empty=document.getElementById("empty"),cat="All";
+var foldersWrap = document.getElementById("folders-wrap"),
+    tools = document.getElementById("tools"),
+    q = document.getElementById("q"),
+    empty = document.getElementById("empty"),
+    activeFolder = "All",
+    expandedFolders = {};
 
-var cats=["All"];
-S.forEach(function(s){if(cats.indexOf(s.cat)<0)cats.push(s.cat)});
-if(cats.length>2){
-  cats.forEach(function(c){
-    var b=document.createElement("button");
-    b.textContent=c;b.setAttribute("aria-pressed",c==="All");
-    b.onclick=function(){cat=c;[].forEach.call(tools.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b)});renderPhotos()};
-    tools.insertBefore(b,q);
-  });
+// Build Category Filter Pills
+var filterNames = ["All"].concat(FOLDERS.map(function(f){ return f.name; }));
+filterNames.forEach(function(name){
+  var b = document.createElement("button");
+  b.textContent = name;
+  b.setAttribute("aria-pressed", name === "All");
+  b.onclick = function(){
+    activeFolder = name;
+    [].forEach.call(tools.querySelectorAll("button"), function(x){
+      x.setAttribute("aria-pressed", x === b);
+    });
+    renderFolders();
+  };
+  tools.insertBefore(b, q);
+});
+
+function makePhotoCard(folderName, item){
+  var a = document.createElement("a");
+  a.className = "card";
+  a.href = B + item.link;
+  a.target = "_blank";
+  a.rel = "noopener";
+
+  var ph = document.createElement("div");
+  ph.className = "ph";
+  var im = new Image();
+  im.alt = folderName;
+  im.loading = "lazy";
+  im.src = item.img || ("images/" + item.id + ".jpg");
+  im.onload = function(){ ph.textContent = ""; ph.appendChild(im); };
+  ph.textContent = "Photo coming soon";
+
+  var tx = document.createElement("div");
+  tx.className = "txt";
+  var h = document.createElement("h4");
+  h.textContent = folderName;
+  var m = document.createElement("p");
+  m.className = "meta";
+  m.textContent = "Tap to see more";
+
+  tx.appendChild(h);
+  tx.appendChild(m);
+  a.appendChild(ph);
+  a.appendChild(tx);
+  return a;
 }
 
+function renderFolders(){
+  var term = q.value.toLowerCase().trim();
+  var shownCount = 0;
+  foldersWrap.innerHTML = "";
+
+  FOLDERS.forEach(function(folder){
+    if ((activeFolder !== "All" && folder.name !== activeFolder) ||
+        (term && folder.name.toLowerCase().indexOf(term) < 0)) {
+      return;
+    }
+    shownCount++;
+
+    var box = document.createElement("div");
+    box.className = "folder-box";
+
+    // Folder Header
+    var head = document.createElement("div");
+    head.className = "folder-head";
+    head.innerHTML =
+      '<div class="folder-title-group">' +
+        '<span class="folder-icon" aria-hidden="true">📁</span>' +
+        '<h3>' + folder.name + '</h3>' +
+      '</div>' +
+      '<span class="folder-count">' + folder.items.length + ' photos</span>';
+    box.appendChild(head);
+
+    // 5-Photo Grid (or All if Expanded)
+    var grid = document.createElement("div");
+    grid.className = "photo-grid";
+    var isExpanded = !!expandedFolders[folder.name];
+    var visibleItems = isExpanded ? folder.items : folder.items.slice(0, 5);
+
+    visibleItems.forEach(function(item){
+      grid.appendChild(makePhotoCard(folder.name, item));
+    });
+    box.appendChild(grid);
+
+    // "View more" / "Show less" Button
+    if (folder.items.length > 5) {
+      var foot = document.createElement("div");
+      foot.className = "folder-footer";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "view-more-btn";
+      var remaining = folder.items.length - 5;
+      btn.textContent = isExpanded ? "Show less" : "View more (+" + remaining + ")";
+      btn.onclick = function(){
+        expandedFolders[folder.name] = !expandedFolders[folder.name];
+        renderFolders();
+      };
+      foot.appendChild(btn);
+      box.appendChild(foot);
+    }
+
+    foldersWrap.appendChild(box);
+  });
+
+  empty.style.display = shownCount ? "none" : "block";
+}
+
+q.oninput = renderFolders;
+renderFolders();
+
+// Helper for Videos & Multimedia cards
 function makeThumbCard(item, badgeText, metaText, fallbackLabel){
   var a=document.createElement("a");a.className="card";a.href=item.url;a.target="_blank";a.rel="noopener";
   var ph=document.createElement("div");ph.className="ph";
@@ -448,20 +670,6 @@ function makeThumbCard(item, badgeText, metaText, fallbackLabel){
   tx.appendChild(h);tx.appendChild(m);a.appendChild(ph);a.appendChild(tx);
   return a;
 }
-
-function renderPhotos(){
-  var t=q.value.toLowerCase(),n=0;
-  grid.innerHTML="";
-  S.forEach(function(s){
-    if((cat!=="All"&&s.cat!==cat)||(t&&s.title.toLowerCase().indexOf(t)<0))return;
-    n++;
-    var meta=[s.date,s.cat!=="Uncategorized"?s.cat:""].filter(Boolean).join(" | ")||"Published on Facebook";
-    grid.appendChild(makeThumbCard(s, "", meta, "Photo coming soon"));
-  });
-  empty.style.display=n?"none":"block";
-}
-q.oninput=renderPhotos;
-renderPhotos();
 
 // Render Videos
 var vGrid=document.getElementById("video-grid");
