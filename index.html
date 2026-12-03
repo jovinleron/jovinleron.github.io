@@ -213,7 +213,7 @@ a.card{
   transition:border-color .2s, transform .15s;
 }
 a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
-a.card:hover h4{color:var(--accent)}
+a.card:hover h4, a.card:hover h3{color:var(--accent)}
 .ph{aspect-ratio:3/2;background:var(--card);border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:.82rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .txt{padding:11px 13px 13px}
@@ -245,6 +245,14 @@ a.card:hover h4{color:var(--accent)}
 /* 3. VIDEOS SECTION */
 .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
 .txt h3{font:600 1.05rem/1.3 Georgia,serif;margin:0 0 6px;transition:color .2s}
+.type-label{
+  font-size:.72rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin:0 0 4px;
+}
 .role-badge{
   display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;
   letter-spacing:.05em;color:var(--accent);background:var(--accent-soft);
@@ -312,7 +320,7 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
         </p>
         <div class="pill-links">
           <a href="#photos" class="primary-pill">Photos (39)</a>
-          <a href="#videos">Videos</a>
+          <a href="#videos">Videos (1)</a>
           <a href="#written">Written Stories</a>
           <a href="#multimedia">Other Outputs</a>
           <a href="mailto:your.email@example.com">Contact / Email</a>
@@ -324,9 +332,9 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
   <!-- SECTION 2: PHOTOS (GROUPED BY CATEGORY FOLDERS) -->
   <section id="photos">
     <div class="sec-header">
-      <p class="eyebrow">01 • Photojournalism</p>
+      <p class="eyebrow">01 • Visual Journalism</p>
       <h2 class="sec-title">Photos</h2>
-      <p class="sec-desc">Selected photos published online across campus and regional coverage—click <strong>View more</strong> to expand each archive.</p>
+      <p class="sec-desc">Organized by category folders. Showing 5 featured frames per folder—click <strong>View more</strong> to expand each archive.</p>
     </div>
 
     <div class="folders-wrap" id="folders-wrap"></div>
@@ -335,7 +343,7 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
   <!-- SECTION 3: VIDEOS -->
   <section id="videos">
     <div class="sec-header">
-      <p class="eyebrow">02 • Videojournalism</p>
+      <p class="eyebrow">02 • Broadcast & Documentary</p>
       <h2 class="sec-title">Videos</h2>
       <p class="sec-desc">Video reports, mini-documentaries, and reels videographed, edited, and directed.</p>
     </div>
@@ -459,18 +467,12 @@ var FOLDERS = [
    ========================================================= */
 var VIDEOS = [
   {
-    title: "Sample Video Report / Mini-Documentary Title",
-    role: "Videographed • Edited • Directed",
-    date: "2026 • Budyong Online",
-    thumb: "images/video-01.jpg",
-    url: "https://www.facebook.com/"
-  },
-  {
-    title: "Add Another Video Production Title Here",
-    role: "Videographed • Edited",
-    date: "2026 • Special Coverage",
-    thumb: "images/video-02.jpg",
-    url: "https://www.facebook.com/"
+    id: "v01",
+    type: "Documentary",
+    title: "Buhay sa Lupang Hiram",
+    role: "VIDEOGRAPHED • EDITED • DIRECTED",
+    date: "2025 • The Sentinel",
+    url: "https://www.facebook.com/share/v/1CS6q2YpWj/"
   }
 ];
 
@@ -499,17 +501,17 @@ var STORIES = [
    ========================================================= */
 var MULTIMEDIA = [
   {
+    id: "multi-pamana",
     title: "Pamana — Bicol Regional Cultural Portal",
     role: "Web Development • Editorial Design",
     date: "2026 • Bicol University Journalism",
-    thumb: "images/multi-pamana.jpg",
     url: "https://ang-pamana.github.io/pamana/"
   },
   {
+    id: "multi-02",
     title: "Add Infographic, Podcast, or Publication Layout",
     role: "Layout & Multimedia Production",
     date: "2026",
-    thumb: "images/multi-02.jpg",
     url: "https://www.facebook.com/"
   }
 ];
@@ -520,6 +522,39 @@ var MULTIMEDIA = [
 var foldersWrap = document.getElementById("folders-wrap"),
     expandedFolders = {};
 
+function attachSmartImage(ph, idOrPath, fallbackLabel){
+  var im = document.createElement("img");
+  im.alt = fallbackLabel;
+  im.loading = "lazy";
+
+  var candidates;
+  if (idOrPath.indexOf(".") !== -1) {
+    candidates = [idOrPath];
+  } else {
+    var base = "images/" + idOrPath;
+    candidates = [
+      base + ".jpg",
+      base + ".JPG",
+      base + ".jpeg",
+      base + ".png",
+      base + ".jpg.jpg"
+    ];
+  }
+
+  var idx = 0;
+  im.src = candidates[idx];
+  im.onerror = function(){
+    idx++;
+    if (idx < candidates.length) {
+      im.src = candidates[idx];
+    } else {
+      im.style.display = "none";
+      ph.textContent = fallbackLabel;
+    }
+  };
+  ph.appendChild(im);
+}
+
 function makePhotoCard(folderName, item){
   var a = document.createElement("a");
   a.className = "card";
@@ -529,31 +564,7 @@ function makePhotoCard(folderName, item){
 
   var ph = document.createElement("div");
   ph.className = "ph";
-
-  var im = document.createElement("img");
-  im.alt = folderName;
-  im.loading = "lazy";
-
-  var base = "images/" + item.id;
-  var candidates = item.img ? [item.img] : [
-    base + ".jpg",
-    base + ".JPG",
-    base + ".jpeg",
-    base + ".png",
-    base + ".jpg.jpg"
-  ];
-  var idx = 0;
-  im.src = candidates[idx];
-  im.onerror = function(){
-    idx++;
-    if (idx < candidates.length) {
-      im.src = candidates[idx];
-    } else {
-      im.style.display = "none";
-      ph.textContent = "Photo coming soon";
-    }
-  };
-  ph.appendChild(im);
+  attachSmartImage(ph, item.img || item.id, "Photo coming soon");
 
   var tx = document.createElement("div");
   tx.className = "txt";
@@ -577,7 +588,6 @@ function renderFolders(){
     var box = document.createElement("div");
     box.className = "folder-box";
 
-    // Folder Header
     var head = document.createElement("div");
     head.className = "folder-head";
     head.innerHTML =
@@ -588,7 +598,6 @@ function renderFolders(){
       '<span class="folder-count">' + folder.items.length + ' photos</span>';
     box.appendChild(head);
 
-    // 5-Photo Grid (or All if Expanded)
     var grid = document.createElement("div");
     grid.className = "photo-grid";
     var isExpanded = !!expandedFolders[folder.name];
@@ -599,7 +608,6 @@ function renderFolders(){
     });
     box.appendChild(grid);
 
-    // "View more" / "Show less" Button
     if (folder.items.length > 5) {
       var foot = document.createElement("div");
       foot.className = "folder-footer";
@@ -624,38 +632,62 @@ renderFolders();
 
 // Helper for Videos & Multimedia cards
 function makeThumbCard(item, badgeText, metaText, fallbackLabel){
-  var a=document.createElement("a");a.className="card";a.href=item.url;a.target="_blank";a.rel="noopener";
-  var ph=document.createElement("div");ph.className="ph";
-  var im=document.createElement("img");im.alt=item.title;im.loading="lazy";im.src=item.thumb || item.img;
-  im.onerror=function(){im.style.display="none";ph.textContent=fallbackLabel;};
-  ph.appendChild(im);
-  var tx=document.createElement("div");tx.className="txt";
-  if(badgeText){
-    var bg=document.createElement("span");bg.className="role-badge";bg.textContent=badgeText;
+  var a = document.createElement("a");
+  a.className = "card";
+  a.href = item.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+
+  var ph = document.createElement("div");
+  ph.className = "ph";
+  attachSmartImage(ph, item.thumb || item.id, fallbackLabel);
+
+  var tx = document.createElement("div");
+  tx.className = "txt";
+  if (item.type) {
+    var tp = document.createElement("p");
+    tp.className = "type-label";
+    tp.textContent = item.type;
+    tx.appendChild(tp);
+  }
+  if (badgeText) {
+    var bg = document.createElement("span");
+    bg.className = "role-badge";
+    bg.textContent = badgeText;
     tx.appendChild(bg);
   }
-  var h=document.createElement("h3");h.textContent=item.title;
-  var m=document.createElement("p");m.className="meta";m.textContent=metaText;
-  tx.appendChild(h);tx.appendChild(m);a.appendChild(ph);a.appendChild(tx);
+  var h = document.createElement("h3");
+  h.textContent = item.title;
+  var m = document.createElement("p");
+  m.className = "meta";
+  m.textContent = metaText;
+  tx.appendChild(h);
+  tx.appendChild(m);
+  a.appendChild(ph);
+  a.appendChild(tx);
   return a;
 }
 
 // Render Videos
-var vGrid=document.getElementById("video-grid");
+var vGrid = document.getElementById("video-grid");
 VIDEOS.forEach(function(v){
   vGrid.appendChild(makeThumbCard(v, v.role, v.date, "Video thumbnail"));
 });
 
 // Render Written Stories
-var sList=document.getElementById("story-list");
+var sList = document.getElementById("story-list");
 STORIES.forEach(function(st){
-  var a=document.createElement("a");a.className="story-card";a.href=st.url;a.target="_blank";a.rel="noopener";
-  a.innerHTML='<div><p class="eyebrow" style="margin:0">'+st.outlet+'</p><h3>'+st.title+'</h3><p class="story-excerpt">'+st.excerpt+'</p></div><p class="meta">'+st.date+' → Read article</p>';
+  var a = document.createElement("a");
+  a.className = "story-card";
+  a.href = st.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.innerHTML = '<div><p class="eyebrow" style="margin:0">' + st.outlet + '</p><h3>' + st.title + '</h3><p class="story-excerpt">' + st.excerpt + '</p></div><p class="meta">' + st.date + ' → Read article</p>';
   sList.appendChild(a);
 });
 
 // Render Multimedia
-var mGrid=document.getElementById("multi-grid");
+var mGrid = document.getElementById("multi-grid");
 MULTIMEDIA.forEach(function(mu){
   mGrid.appendChild(makeThumbCard(mu, mu.role, mu.date, "Project preview"));
 });
