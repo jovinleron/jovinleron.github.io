@@ -222,15 +222,22 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
 .ph{aspect-ratio:3/2;background:var(--card);border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:.78rem;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .txt{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+
+/* STRICT 2-DECK (2-LINE) LIMIT WITH ELLIPSIS (...) ACROSS ALL CARDS */
 .txt h4,
-.txt h3{
+.txt h3,
+.story-card h3{
   font:600 .88rem/1.32 Georgia,serif;
   margin:0 0 6px;
   transition:color .2s;
   display:-webkit-box;
   -webkit-line-clamp:2;
+  line-clamp:2;
   -webkit-box-orient:vertical;
   overflow:hidden;
+  text-overflow:ellipsis;
+  max-height:2.64em;
+  word-break:break-word;
 }
 .meta{margin:0;color:var(--mute);font-size:.74rem;line-height:1.35}
 
@@ -281,13 +288,8 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
 .story-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 .story-card:hover h3{color:var(--accent)}
 .story-card h3{
-  font:700 .92rem/1.32 Georgia,serif;
+  font-weight:700;
   margin:5px 0 8px;
-  transition:color .2s;
-  display:-webkit-box;
-  -webkit-line-clamp:3;
-  -webkit-box-orient:vertical;
-  overflow:hidden;
 }
 .story-excerpt{
   font-size:.8rem;
@@ -296,6 +298,7 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   line-height:1.4;
   display:-webkit-box;
   -webkit-line-clamp:3;
+  line-clamp:3;
   -webkit-box-orient:vertical;
   overflow:hidden;
 }
@@ -825,6 +828,7 @@ STORIES.forEach(function(st){
   a.href = st.url;
   a.target = "_blank";
   a.rel = "noopener";
+  a.title = st.title;
   a.innerHTML = '<div><p class="eyebrow" style="margin:0">' + st.outlet + '</p><h3>' + st.title + '</h3><p class="story-excerpt">' + st.excerpt + '</p></div><p class="meta">' + st.date + ' → Read article</p>';
   sList.appendChild(a);
 });
