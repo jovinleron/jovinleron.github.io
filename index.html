@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jovin Leron – Multimedia & Visual Journalist</title>
+<title>Jovin Leron – Visual & Multimedia Journalist</title>
 <style>
 /* DEFAULT: CLEAN WHITE (LIGHT MODE) WITH PURPLE ACCENT */
 :root{
@@ -56,22 +56,18 @@ nav.topbar{
   justify-content:space-between;
   align-items:center;
   gap:12px;
-  flex-wrap:wrap;
 }
 .brand{
   font:700 1.15rem/1 Georgia,"Times New Roman",serif;
   color:var(--ink);
   text-decoration:none;
-}
-.nav-right{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
+  white-space:nowrap;
 }
 .nav-links{
   display:flex;
-  gap:4px;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
   flex-wrap:wrap;
 }
 .nav-links a{
@@ -79,9 +75,10 @@ nav.topbar{
   font-weight:600;
   color:var(--mute);
   text-decoration:none;
-  padding:6px 12px;
+  padding:6px 13px;
   border-radius:999px;
   transition:background .2s, color .2s;
+  white-space:nowrap;
 }
 .nav-links a:hover{
   background:var(--accent-soft);
@@ -100,50 +97,93 @@ nav.topbar{
   border-radius:999px;
   cursor:pointer;
   transition:opacity .2s, transform .15s;
+  white-space:nowrap;
 }
 .theme-btn:hover{opacity:.88}
 
-/* SHARED LAYOUT & SECTION HEADERS */
+/* SHARED LAYOUT & CENTERED SECTION HEADERS */
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-section{padding:52px 0;border-bottom:1px solid var(--line)}
-.sec-header{margin-bottom:24px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.sec-header{
+  margin:0 auto 28px;
+  text-align:center;
+  max-width:640px;
+}
 .eyebrow{
   text-transform:uppercase;
-  letter-spacing:.1em;
+  letter-spacing:.12em;
   font-size:.75rem;
   font-weight:700;
   color:var(--accent);
-  margin:0 0 6px;
+  margin:0 0 8px;
 }
-h1{font:700 clamp(2.2rem,6vw,4rem)/1.05 Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.02em}
-h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",serif;margin:0 0 6px}
-.sec-desc{margin:0;color:var(--mute);max-width:60ch}
+h1{
+  font:700 clamp(2.2rem,5.5vw,3.6rem)/1.08 Georgia,"Times New Roman",serif;
+  margin:0 0 14px;
+  letter-spacing:-.02em;
+}
+h2.sec-title{
+  font:700 clamp(1.65rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",serif;
+  margin:0 0 8px;
+}
+.sec-desc{
+  margin:0 auto;
+  color:var(--mute);
+  max-width:56ch;
+  font-size:.95rem;
+}
 
-/* 1. ABOUT ME SECTION */
-.about-grid{
-  display:grid;
-  grid-template-columns:160px 1fr;
-  gap:32px;
+/* 1. CENTERED HERO / PROFILE SECTION */
+#about{
+  padding:60px 0 56px;
+}
+.hero-center{
+  display:flex;
+  flex-direction:column;
   align-items:center;
+  text-align:center;
+  max-width:680px;
+  margin:0 auto;
 }
 .avatar{
-  width:160px;height:160px;border-radius:50%;
-  background:var(--bg-soft);border:3px solid var(--accent);
-  overflow:hidden;display:grid;place-items:center;
-  color:var(--mute);font-size:.8rem;text-align:center;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:var(--bg-soft);
+  border:3px solid var(--accent);
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  color:var(--mute);
+  font-size:.8rem;
+  text-align:center;
+  margin:0 auto 20px;
+  box-shadow:0 8px 24px rgba(107,33,168,.12);
 }
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.about-bio{max-width:64ch;margin:0 0 18px}
-.pill-links{display:flex;gap:10px;flex-wrap:wrap}
+.about-bio{
+  max-width:60ch;
+  margin:0 auto 22px;
+  color:var(--ink);
+  font-size:1rem;
+  line-height:1.65;
+}
+.pill-links{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
 .pill-links a{
   font-size:.85rem;font-weight:600;text-decoration:none;
   color:var(--ink);border:1px solid var(--line);background:var(--card);
-  padding:7px 14px;border-radius:999px;
-  transition:border-color .2s, color .2s;
+  padding:8px 16px;border-radius:999px;
+  transition:border-color .2s, color .2s, transform .15s;
 }
 .pill-links a:hover{
   border-color:var(--accent);
   color:var(--accent);
+  transform:translateY(-1px);
 }
 .pill-links a.primary-pill{
   background:var(--accent);
@@ -200,11 +240,11 @@ h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",
   font-size:1.05rem;
 }
 .folder-head h3{
-  font:700 1.2rem/1.2 Georgia,serif;
+  font:700 1.15rem/1.2 Georgia,serif;
   margin:0;
 }
 .folder-count{
-  font-size:.8rem;
+  font-size:.78rem;
   font-weight:700;
   color:var(--accent);
   background:var(--accent-soft);
@@ -279,7 +319,7 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   line-height:1.25;
 }
 
-/* 4. WRITTEN STORIES & COLOR-CODED NEWSROOM WIRE CARDS (NO ICONS) */
+/* 4. WRITTEN STORIES & UNIFORM PURPLE WIRE CARDS (NO DOTS, NO ICONS) */
 .written-wrap{
   display:flex;
   flex-direction:column;
@@ -301,17 +341,16 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   position:relative;
   aspect-ratio:3/2;
   border-bottom:1px solid var(--line);
-  border-left:4px solid var(--wire-accent, var(--accent));
-  background-color:var(--wire-bg, var(--accent-soft));
-  background-image:
-    linear-gradient(135deg, var(--wire-grad-a, rgba(107,33,168,.12)) 0%, var(--wire-grad-b, rgba(107,33,168,.03)) 100%),
-    radial-gradient(var(--wire-dot, rgba(107,33,168,.16)) 1px, transparent 1px);
-  background-size:100% 100%, 10px 10px;
+  border-left:4px solid var(--accent);
+  background:linear-gradient(135deg, rgba(107,33,168,.13) 0%, rgba(107,33,168,.04) 100%), #f6f0fc;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   padding:10px 12px;
   overflow:hidden;
+}
+[data-theme="dark"] .wire-visual{
+  background:linear-gradient(135deg, rgba(168,85,247,.18) 0%, rgba(168,85,247,.05) 100%), #1c1328;
 }
 .wire-top{
   display:flex;
@@ -322,7 +361,7 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
 .wire-num{
   font:700 .62rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;
   letter-spacing:.08em;
-  color:var(--wire-accent, var(--accent));
+  color:var(--accent);
   background:var(--card);
   border:1px solid var(--line);
   padding:3px 6px;
@@ -339,63 +378,28 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   font:700 .95rem/1.15 Georgia,"Times New Roman",serif;
   text-transform:uppercase;
   letter-spacing:.05em;
-  color:var(--wire-accent, var(--accent));
+  color:var(--accent);
 }
 .wire-rule{
   width:28px;
   height:2px;
-  background:var(--wire-accent, var(--accent));
+  background:var(--accent);
   border-radius:2px;
   opacity:.75;
 }
 
-/* CATEGORY COLOR THEMES (LIGHT & DARK MODE) */
-.wire-university{
-  --wire-accent:#6b21a8;
-  --wire-bg:#f6f0fc;
-  --wire-grad-a:rgba(107,33,168,.14);
-  --wire-grad-b:rgba(107,33,168,.02);
-  --wire-dot:rgba(107,33,168,.16);
-}
-.wire-news{
-  --wire-accent:#1d4ed8;
-  --wire-bg:#eff5ff;
-  --wire-grad-a:rgba(29,78,216,.14);
-  --wire-grad-b:rgba(29,78,216,.02);
-  --wire-dot:rgba(29,78,216,.16);
-}
-.wire-weather{
-  --wire-accent:#0f766e;
-  --wire-bg:#eefaf8;
-  --wire-grad-a:rgba(15,118,110,.15);
-  --wire-grad-b:rgba(15,118,110,.02);
-  --wire-dot:rgba(15,118,110,.16);
-}
-
-[data-theme="dark"] .wire-university{
-  --wire-accent:#c084fc;
-  --wire-bg:#1c1328;
-  --wire-grad-a:rgba(192,132,252,.18);
-  --wire-grad-b:rgba(192,132,252,.03);
-  --wire-dot:rgba(192,132,252,.18);
-}
-[data-theme="dark"] .wire-news{
-  --wire-accent:#60a5fa;
-  --wire-bg:#111a2c;
-  --wire-grad-a:rgba(96,165,250,.18);
-  --wire-grad-b:rgba(96,165,250,.03);
-  --wire-dot:rgba(96,165,250,.18);
-}
-[data-theme="dark"] .wire-weather{
-  --wire-accent:#2dd4bf;
-  --wire-bg:#102222;
-  --wire-grad-a:rgba(45,212,191,.18);
-  --wire-grad-b:rgba(45,212,191,.03);
-  --wire-dot:rgba(45,212,191,.18);
-}
-
 /* FOOTER */
-footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);font-size:.85rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{
+  max-width:1100px;
+  margin:0 auto;
+  padding:32px 20px 56px;
+  color:var(--mute);
+  font-size:.85rem;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
 
 /* RESPONSIVE BREAKPOINTS */
 @media (max-width:960px){
@@ -407,19 +411,47 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
   }
 }
 
+@media (max-width:720px){
+  /* CLEAN MOBILE HEADER: BRAND LEFT, THEME RIGHT, CENTERED SECTION PILLS BELOW */
+  .nav-inner{
+    flex-wrap:wrap;
+    padding:10px 16px;
+    gap:10px;
+  }
+  .brand{order:1}
+  .theme-btn{order:2}
+  .nav-links{
+    order:3;
+    width:100%;
+    justify-content:center;
+    padding-top:8px;
+    border-top:1px solid var(--line);
+    gap:4px;
+  }
+  .nav-links a{
+    font-size:.78rem;
+    padding:5px 10px;
+  }
+}
+
 @media (max-width:640px){
-  .about-grid{grid-template-columns:1fr;text-align:center;gap:20px}
-  .avatar{margin:0 auto;width:130px;height:130px}
-  .pill-links{justify-content:center}
+  section{padding:40px 0}
+  #about{padding:40px 0}
+  .avatar{width:124px;height:124px;margin-bottom:16px}
+  .about-bio{font-size:.93rem}
+  .pill-links{gap:8px}
+  .pill-links a{font-size:.8rem;padding:7px 13px}
   .folder-box{padding:14px}
   .photo-grid,
   .video-grid,
+  .story-list,
   .multi-grid{
     grid-template-columns:repeat(2, minmax(0, 1fr));
     gap:10px;
   }
-  .story-list{
-    grid-template-columns:1fr;
+  footer{
+    justify-content:center;
+    text-align:center;
   }
 }
 </style>
@@ -430,40 +462,35 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
 <nav class="topbar" aria-label="Portfolio sections">
   <div class="nav-inner">
     <a href="#about" class="brand">Jovin Leron</a>
-    <div class="nav-right">
-      <div class="nav-links">
-        <a href="#about">About Me</a>
-        <a href="#photos">Photos</a>
-        <a href="#videos">Videos</a>
-        <a href="#written">Written Stories</a>
-        <a href="#multimedia">Multimedia</a>
-      </div>
-      <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark or light mode">🌙 Dark</button>
+    <div class="nav-links">
+      <a href="#photos">Photos</a>
+      <a href="#videos">Videos</a>
+      <a href="#written">Written Stories</a>
+      <a href="#multimedia">Multimedia</a>
     </div>
+    <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark or light mode">🌙 Dark</button>
   </div>
 </nav>
 
 <div class="wrap">
 
-  <!-- SECTION 1: ABOUT ME -->
+  <!-- SECTION 1: CENTERED HERO / PROFILE -->
   <section id="about">
-    <div class="about-grid">
+    <div class="hero-center">
       <div class="avatar">
         <img src="IMG_20261201_214324.jpg" alt="Jovin Leron" onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='images/IMG_20261201_214324.jpg';}else{this.style.display='none';this.parentElement.textContent='Add profile photo';}">
       </div>
-      <div>
-        <p class="eyebrow">About Me • Visual & Multimedia Journalist</p>
-        <h1>Jovin Leron</h1>
-        <p class="about-bio">
-          I am a journalism student at Bicol University with hands-on experience in photojournalism, videography, video editing, broadcast coverage, and news writing. I cover campus and community events through multimedia storytelling grounded in truth and public service, with a career focus on visual journalism and multimedia production.
-        </p>
-        <div class="pill-links">
-          <a href="#photos" class="primary-pill">Photos (39)</a>
-          <a href="#videos">Videos (13)</a>
-          <a href="#written">Written Stories (23)</a>
-          <a href="#multimedia">Other Outputs</a>
-          <a href="mailto:your.email@example.com">Contact / Email</a>
-        </div>
+      <p class="eyebrow">Visual & Multimedia Journalist</p>
+      <h1>Jovin Leron</h1>
+      <p class="about-bio">
+        I am a journalism student at Bicol University with hands-on experience in photojournalism, videography, video editing, broadcast coverage, and news writing. I cover campus and community events through multimedia storytelling grounded in truth and public service, with a career focus on visual journalism and multimedia production.
+      </p>
+      <div class="pill-links">
+        <a href="#photos" class="primary-pill">Photos (39)</a>
+        <a href="#videos">Videos (13)</a>
+        <a href="#written">Written Stories (23)</a>
+        <a href="#multimedia">Other Outputs</a>
+        <a href="mailto:your.email@example.com">Contact / Email</a>
       </div>
     </div>
   </section>
@@ -736,7 +763,7 @@ var MAIN_STORIES = [
     title: "Tuwa na Dala ng Pagkataya",
     outlet: "Literary • Budyong Online",
     date: "November 13, 2025",
-    excerpt: "Sa tuwing papalapit na ang dapithapon, ang lumang kalsada na mahinahon, ay napupuno ng ingay at kasiyahan, dala ng mga paslit na tanging laro ang nasa isipan.",
+    excerpt: "",
     url: "https://www.facebook.com/share/p/1Bb4ioLDVv/"
   }
 ];
@@ -744,140 +771,120 @@ var MAIN_STORIES = [
 var SHORT_UPDATES = [
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "Two examinees from Bicol University (BU)-Legazpi ranked 6th and 7th on the November 2026 Midwives Licensure Examination, the Professional Regulation Commission announced on Wednesday, Nov. 11.",
     date: "November 11, 2026",
     url: "https://www.facebook.com/share/p/1Fxw4HHQZ6/"
   },
   {
     badge: "News Update",
-    theme: "wire-news",
     title: "The Commission on Elections (Comelec) officially proclaimed Gabriela Women's Party as the 64th party-list to secure a seat in the House of Representatives, Wednesday, Sept. 17, at Palacio del Gobernador in Intramuros, Manila.",
     date: "September 17, 2026",
     url: "https://www.facebook.com/share/p/1E2H66gt6D/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "All Bicol University (BU) students are authorized and excused from their classes to attend PagBUnyag: Pista ng Pagsalubong 2026 on Aug. 13-14 at the BU Commencement Grounds, according to the Office of the President.",
     date: "August 12, 2026",
     url: "https://www.facebook.com/share/p/1bEKjcGmdf/"
   },
   {
     badge: "News Update",
-    theme: "wire-news",
     title: "The Senate elected new committee chairpersons on Wednesday, June 3, after declaring a quorum amid leadership changes.",
     date: "June 03, 2026",
     url: "https://www.facebook.com/share/p/18utssCNi5/"
   },
   {
     badge: "News Update",
-    theme: "wire-news",
     title: "Cavite 4th District Representative Francisco ‘Kiko’ Barzaga has been officially expelled by the House of Representatives with a 265-14-8 vote, Tuesday, June 2.",
     date: "June 02, 2026",
     url: "https://www.facebook.com/share/p/19CUh4Vqa6/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "Bicol University-Daraga recorded a 76.92 percent passing rate in the May 2026 Certified Public Accountant Licensure Examination (CPALE), with 40 out of 52 examinees passing the boards, according to the Professional Regulation Commission (PRC) Tuesday, June 2.",
     date: "June 02, 2026",
     url: "https://www.facebook.com/share/p/1GhUvGDiZQ/"
   },
   {
     badge: "News Update",
-    theme: "wire-news",
     title: "Dalawang araw na tigil-pasada simula Abril 21-22 ang muling gaganapin sa Bicol, ayon sa pahayag ng presidente ng Condol Piston Bicol Ramon Rescovilla, Lunes, Abril 20.",
     date: "April 20, 2026",
     url: "https://www.facebook.com/share/p/19ivTcPuL6/"
   },
   {
     badge: "News Update",
-    theme: "wire-news",
     title: "All face-to-face classes in Daraga are suspended on Friday, Mar. 13, following the scheduled power interruption, Mayor Victor Perete announced Thursday, Mar. 12.",
     date: "March 12, 2026",
     url: "https://www.facebook.com/share/p/19rNh42hAe/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "The Bicol University College of Arts and Letters (Bucal) began the second semester onsite enrollment today, Jan. 5, at the New CAL lobby.",
     date: "January 05, 2026",
     url: "https://www.facebook.com/share/p/18B8YNUCAp/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "Bicol University (BU) extended all classes for the first semester of academic year 2025-2026 until Dec. 21 due to multiple weather-related suspensions and the observance of local and national holidays, Friday, Dec. 12.",
     date: "December 12, 2025",
     url: "https://www.facebook.com/share/p/1cMPzcPvu7/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "Bicol University Guinobatan (BUG) ranked eighth among schools with 40-99 examinees in the November 2025 Agriculturist Licensure Examination (ALE), the Professional Regulation Commission (PRC) announced, Tuesday, Dec. 2.",
     date: "December 02, 2025",
     url: "https://www.facebook.com/share/p/1HyygnSWiE/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "All Bicol University (BU) students who will be attending the Mr. and Ms. Bicol University (MMBU) 2025 are excused from their classes starting at 3 p.m., Monday, Dec. 1, as directed by the BU Office of the President (BU-OP).",
     date: "December 01, 2025",
     url: "https://www.facebook.com/share/p/1CPbNXLVSg/"
   },
   {
     badge: "Weather Update",
-    theme: "wire-weather",
     title: "Pagasa raised Tropical Cyclone Wind Signal (TCWS) No. 1 in all provinces in Bicol as Typhoon \"Uwan\" approached the Philippine Area of Responsibility (PAR) on Friday, Nov. 7, and is expected to enter by early Saturday, Nov. 8.",
     date: "November 07, 2025",
     url: "https://www.facebook.com/share/p/1JKNgpVXoC/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "Bicol University (BU) Daraga ranked first in the October 2025 Certified Public Accountant Licensure Examination (CPALE), posting a passing rate of 84.85 percentage with 56 out of 66 examinees passing, as per the Professional Regulation Commission (PRC), Tuesday, Nov. 4.",
     date: "November 04, 2025",
     url: "https://www.facebook.com/share/p/1RXBWiQzBi/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "The Bicol University Office of Student Affairs and Services (BU-OSAS) is facilitating a Psychological First Aid (PFA) and Critical Stress Debriefing (CSID) sessions, both online and in-person, Tuesday, Oct. 21.",
     date: "October 21, 2025",
     url: "https://www.facebook.com/share/p/1FdywqaH2T/"
   },
   {
     badge: "University Update",
-    theme: "wire-university",
     title: "Bicol University (BU)-Legazpi achieved a 100 percent passing rate with two (2) examinees in the October 2025 Physicians Licensure Examination (PLE), while BU-Daraga recorded an 85.71% passing rate with 35 examinees, as per the Professional Regulation Commission (PRC), Thursday, Oct. 16.",
     date: "October 17, 2025",
     url: "https://www.facebook.com/share/p/18X8XxpEpB/"
   },
   {
     badge: "Weather Update",
-    theme: "wire-weather",
     title: "As of 8:00 a.m. today, the low-pressure area (LPA) inside the Philippine Area of Responsibility (PAR), has developed into Tropical Depression \"Paolo\" currently located east of Catanduanes according to Pagasa.",
     date: "October 01, 2025",
     url: "https://www.facebook.com/share/p/1EEar3iyBN/"
   },
   {
     badge: "News Update",
-    theme: "wire-news",
     title: "The Senate Committee on Finance approved the Office of the Vice President's (OVP) ₱902.895-million budget for 2026 in less than an hour, Monday, Sept. 29, clearing it for plenary consideration.",
     date: "September 29, 2025",
     url: "https://www.facebook.com/share/p/1EAvwbzgLz/"
   },
   {
     badge: "Weather Update",
-    theme: "wire-weather",
     title: "With the improvement of weather in Albay, the decampment of evacuees will begin at 1 p.m., Friday, Sept. 26, with safety verifications from C/MDRRMOs, in adherence to Apsemo Advisory 2025-35.",
     date: "September 26, 2025",
     url: "https://www.facebook.com/share/p/1ENqpzq7Fx/"
   },
   {
     badge: "News Update",
-    theme: "wire-news",
     title: "In less than an hour, the House committee on appropriations approved the proposed P903-million budget of the Office of the Vice President (OVP) for 2026.",
     date: "September 16, 2025",
     url: "https://www.facebook.com/share/p/1FQEMBK2Px/"
@@ -1064,7 +1071,7 @@ VIDEOS.forEach(function(v){
   vGrid.appendChild(makeThumbCard(v, v.role, v.date, "Video thumbnail"));
 });
 
-// Render Written Stories (Main Featured Articles + Color-Coded Short Updates Subfolder)
+// Render Written Stories (Main Featured Articles + Uniform Purple Short Updates Subfolder)
 var writtenWrap = document.getElementById("written-wrap"),
     updatesExpanded = false;
 
@@ -1121,7 +1128,7 @@ function makeUpdateCard(up, idx){
 
   var num = (idx + 1 < 10 ? "0" : "") + (idx + 1);
   var vis = document.createElement("div");
-  vis.className = "wire-visual " + (up.theme || "wire-news");
+  vis.className = "wire-visual";
   vis.innerHTML =
     '<div class="wire-top">' +
       '<span class="wire-num">#' + num + '</span>' +
