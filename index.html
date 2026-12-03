@@ -279,7 +279,7 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   line-height:1.25;
 }
 
-/* 4. WRITTEN STORIES & TEXT-BADGE UPDATE CARDS */
+/* 4. WRITTEN STORIES & COLOR-CODED NEWSROOM WIRE CARDS (NO ICONS) */
 .written-wrap{
   display:flex;
   flex-direction:column;
@@ -297,30 +297,101 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.text-visual{
+.wire-visual{
+  position:relative;
   aspect-ratio:3/2;
-  background:var(--accent-soft);
   border-bottom:1px solid var(--line);
+  border-left:4px solid var(--wire-accent, var(--accent));
+  background-color:var(--wire-bg, var(--accent-soft));
+  background-image:
+    linear-gradient(135deg, var(--wire-grad-a, rgba(107,33,168,.12)) 0%, var(--wire-grad-b, rgba(107,33,168,.03)) 100%),
+    radial-gradient(var(--wire-dot, rgba(107,33,168,.16)) 1px, transparent 1px);
+  background-size:100% 100%, 10px 10px;
   display:flex;
   flex-direction:column;
+  justify-content:space-between;
+  padding:10px 12px;
+  overflow:hidden;
+}
+.wire-top{
+  display:flex;
+  justify-content:space-between;
   align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:12px;
-  gap:4px;
+  gap:6px;
 }
-.text-visual .cat-title{
-  font:700 .88rem/1.2 Georgia,"Times New Roman",serif;
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  color:var(--accent);
+.wire-num{
+  font:700 .62rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.08em;
+  color:var(--wire-accent, var(--accent));
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:3px 6px;
+  border-radius:4px;
 }
-.text-visual .cat-sub{
-  font-size:.66rem;
+.wire-outlet{
+  font-size:.6rem;
   font-weight:700;
   text-transform:uppercase;
-  letter-spacing:.08em;
+  letter-spacing:.09em;
   color:var(--mute);
+}
+.wire-cat{
+  font:700 .95rem/1.15 Georgia,"Times New Roman",serif;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--wire-accent, var(--accent));
+}
+.wire-rule{
+  width:28px;
+  height:2px;
+  background:var(--wire-accent, var(--accent));
+  border-radius:2px;
+  opacity:.75;
+}
+
+/* CATEGORY COLOR THEMES (LIGHT & DARK MODE) */
+.wire-university{
+  --wire-accent:#6b21a8;
+  --wire-bg:#f6f0fc;
+  --wire-grad-a:rgba(107,33,168,.14);
+  --wire-grad-b:rgba(107,33,168,.02);
+  --wire-dot:rgba(107,33,168,.16);
+}
+.wire-news{
+  --wire-accent:#1d4ed8;
+  --wire-bg:#eff5ff;
+  --wire-grad-a:rgba(29,78,216,.14);
+  --wire-grad-b:rgba(29,78,216,.02);
+  --wire-dot:rgba(29,78,216,.16);
+}
+.wire-weather{
+  --wire-accent:#0f766e;
+  --wire-bg:#eefaf8;
+  --wire-grad-a:rgba(15,118,110,.15);
+  --wire-grad-b:rgba(15,118,110,.02);
+  --wire-dot:rgba(15,118,110,.16);
+}
+
+[data-theme="dark"] .wire-university{
+  --wire-accent:#c084fc;
+  --wire-bg:#1c1328;
+  --wire-grad-a:rgba(192,132,252,.18);
+  --wire-grad-b:rgba(192,132,252,.03);
+  --wire-dot:rgba(192,132,252,.18);
+}
+[data-theme="dark"] .wire-news{
+  --wire-accent:#60a5fa;
+  --wire-bg:#111a2c;
+  --wire-grad-a:rgba(96,165,250,.18);
+  --wire-grad-b:rgba(96,165,250,.03);
+  --wire-dot:rgba(96,165,250,.18);
+}
+[data-theme="dark"] .wire-weather{
+  --wire-accent:#2dd4bf;
+  --wire-bg:#102222;
+  --wire-grad-a:rgba(45,212,191,.18);
+  --wire-grad-b:rgba(45,212,191,.03);
+  --wire-dot:rgba(45,212,191,.18);
 }
 
 /* FOOTER */
@@ -673,140 +744,140 @@ var MAIN_STORIES = [
 var SHORT_UPDATES = [
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "Two examinees from Bicol University (BU)-Legazpi ranked 6th and 7th on the November 2026 Midwives Licensure Examination, the Professional Regulation Commission announced on Wednesday, Nov. 11.",
     date: "November 11, 2026",
     url: "https://www.facebook.com/share/p/1Fxw4HHQZ6/"
   },
   {
     badge: "News Update",
-    outlet: "News Update • Budyong Online",
+    theme: "wire-news",
     title: "The Commission on Elections (Comelec) officially proclaimed Gabriela Women's Party as the 64th party-list to secure a seat in the House of Representatives, Wednesday, Sept. 17, at Palacio del Gobernador in Intramuros, Manila.",
     date: "September 17, 2026",
     url: "https://www.facebook.com/share/p/1E2H66gt6D/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "All Bicol University (BU) students are authorized and excused from their classes to attend PagBUnyag: Pista ng Pagsalubong 2026 on Aug. 13-14 at the BU Commencement Grounds, according to the Office of the President.",
     date: "August 12, 2026",
     url: "https://www.facebook.com/share/p/1bEKjcGmdf/"
   },
   {
     badge: "News Update",
-    outlet: "News Update • Budyong Online",
+    theme: "wire-news",
     title: "The Senate elected new committee chairpersons on Wednesday, June 3, after declaring a quorum amid leadership changes.",
     date: "June 03, 2026",
     url: "https://www.facebook.com/share/p/18utssCNi5/"
   },
   {
     badge: "News Update",
-    outlet: "News Update • Budyong Online",
+    theme: "wire-news",
     title: "Cavite 4th District Representative Francisco ‘Kiko’ Barzaga has been officially expelled by the House of Representatives with a 265-14-8 vote, Tuesday, June 2.",
     date: "June 02, 2026",
     url: "https://www.facebook.com/share/p/19CUh4Vqa6/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "Bicol University-Daraga recorded a 76.92 percent passing rate in the May 2026 Certified Public Accountant Licensure Examination (CPALE), with 40 out of 52 examinees passing the boards, according to the Professional Regulation Commission (PRC) Tuesday, June 2.",
     date: "June 02, 2026",
     url: "https://www.facebook.com/share/p/1GhUvGDiZQ/"
   },
   {
     badge: "News Update",
-    outlet: "News Update • Budyong Online",
+    theme: "wire-news",
     title: "Dalawang araw na tigil-pasada simula Abril 21-22 ang muling gaganapin sa Bicol, ayon sa pahayag ng presidente ng Condol Piston Bicol Ramon Rescovilla, Lunes, Abril 20.",
     date: "April 20, 2026",
     url: "https://www.facebook.com/share/p/19ivTcPuL6/"
   },
   {
     badge: "News Update",
-    outlet: "News Update • Budyong Online",
+    theme: "wire-news",
     title: "All face-to-face classes in Daraga are suspended on Friday, Mar. 13, following the scheduled power interruption, Mayor Victor Perete announced Thursday, Mar. 12.",
     date: "March 12, 2026",
     url: "https://www.facebook.com/share/p/19rNh42hAe/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "The Bicol University College of Arts and Letters (Bucal) began the second semester onsite enrollment today, Jan. 5, at the New CAL lobby.",
     date: "January 05, 2026",
     url: "https://www.facebook.com/share/p/18B8YNUCAp/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "Bicol University (BU) extended all classes for the first semester of academic year 2025-2026 until Dec. 21 due to multiple weather-related suspensions and the observance of local and national holidays, Friday, Dec. 12.",
     date: "December 12, 2025",
     url: "https://www.facebook.com/share/p/1cMPzcPvu7/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "Bicol University Guinobatan (BUG) ranked eighth among schools with 40-99 examinees in the November 2025 Agriculturist Licensure Examination (ALE), the Professional Regulation Commission (PRC) announced, Tuesday, Dec. 2.",
     date: "December 02, 2025",
     url: "https://www.facebook.com/share/p/1HyygnSWiE/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "All Bicol University (BU) students who will be attending the Mr. and Ms. Bicol University (MMBU) 2025 are excused from their classes starting at 3 p.m., Monday, Dec. 1, as directed by the BU Office of the President (BU-OP).",
     date: "December 01, 2025",
     url: "https://www.facebook.com/share/p/1CPbNXLVSg/"
   },
   {
     badge: "Weather Update",
-    outlet: "Weather Update • Budyong Online",
+    theme: "wire-weather",
     title: "Pagasa raised Tropical Cyclone Wind Signal (TCWS) No. 1 in all provinces in Bicol as Typhoon \"Uwan\" approached the Philippine Area of Responsibility (PAR) on Friday, Nov. 7, and is expected to enter by early Saturday, Nov. 8.",
     date: "November 07, 2025",
     url: "https://www.facebook.com/share/p/1JKNgpVXoC/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "Bicol University (BU) Daraga ranked first in the October 2025 Certified Public Accountant Licensure Examination (CPALE), posting a passing rate of 84.85 percentage with 56 out of 66 examinees passing, as per the Professional Regulation Commission (PRC), Tuesday, Nov. 4.",
     date: "November 04, 2025",
     url: "https://www.facebook.com/share/p/1RXBWiQzBi/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "The Bicol University Office of Student Affairs and Services (BU-OSAS) is facilitating a Psychological First Aid (PFA) and Critical Stress Debriefing (CSID) sessions, both online and in-person, Tuesday, Oct. 21.",
     date: "October 21, 2025",
     url: "https://www.facebook.com/share/p/1FdywqaH2T/"
   },
   {
     badge: "University Update",
-    outlet: "University Update • Budyong Online",
+    theme: "wire-university",
     title: "Bicol University (BU)-Legazpi achieved a 100 percent passing rate with two (2) examinees in the October 2025 Physicians Licensure Examination (PLE), while BU-Daraga recorded an 85.71% passing rate with 35 examinees, as per the Professional Regulation Commission (PRC), Thursday, Oct. 16.",
     date: "October 17, 2025",
     url: "https://www.facebook.com/share/p/18X8XxpEpB/"
   },
   {
     badge: "Weather Update",
-    outlet: "Weather Update • Budyong Online",
+    theme: "wire-weather",
     title: "As of 8:00 a.m. today, the low-pressure area (LPA) inside the Philippine Area of Responsibility (PAR), has developed into Tropical Depression \"Paolo\" currently located east of Catanduanes according to Pagasa.",
     date: "October 01, 2025",
     url: "https://www.facebook.com/share/p/1EEar3iyBN/"
   },
   {
     badge: "News Update",
-    outlet: "News Update • Budyong Online",
+    theme: "wire-news",
     title: "The Senate Committee on Finance approved the Office of the Vice President's (OVP) ₱902.895-million budget for 2026 in less than an hour, Monday, Sept. 29, clearing it for plenary consideration.",
     date: "September 29, 2025",
     url: "https://www.facebook.com/share/p/1EAvwbzgLz/"
   },
   {
     badge: "Weather Update",
-    outlet: "Weather Update • Budyong Online",
+    theme: "wire-weather",
     title: "With the improvement of weather in Albay, the decampment of evacuees will begin at 1 p.m., Friday, Sept. 26, with safety verifications from C/MDRRMOs, in adherence to Apsemo Advisory 2025-35.",
     date: "September 26, 2025",
     url: "https://www.facebook.com/share/p/1ENqpzq7Fx/"
   },
   {
     badge: "News Update",
-    outlet: "News Update • Budyong Online",
+    theme: "wire-news",
     title: "In less than an hour, the House committee on appropriations approved the proposed P903-million budget of the Office of the Vice President (OVP) for 2026.",
     date: "September 16, 2025",
     url: "https://www.facebook.com/share/p/1FQEMBK2Px/"
@@ -993,7 +1064,7 @@ VIDEOS.forEach(function(v){
   vGrid.appendChild(makeThumbCard(v, v.role, v.date, "Video thumbnail"));
 });
 
-// Render Written Stories (Main Featured Articles + Collapsible Short Updates Subfolder)
+// Render Written Stories (Main Featured Articles + Color-Coded Short Updates Subfolder)
 var writtenWrap = document.getElementById("written-wrap"),
     updatesExpanded = false;
 
@@ -1040,7 +1111,7 @@ function makeMainStoryCard(st){
   return a;
 }
 
-function makeUpdateCard(up){
+function makeUpdateCard(up, idx){
   var a = document.createElement("a");
   a.className = "card";
   a.href = up.url;
@@ -1048,11 +1119,16 @@ function makeUpdateCard(up){
   a.rel = "noopener";
   a.title = up.title;
 
+  var num = (idx + 1 < 10 ? "0" : "") + (idx + 1);
   var vis = document.createElement("div");
-  vis.className = "text-visual";
+  vis.className = "wire-visual " + (up.theme || "wire-news");
   vis.innerHTML =
-    '<span class="cat-title">' + up.badge + '</span>' +
-    '<span class="cat-sub">Budyong Online</span>';
+    '<div class="wire-top">' +
+      '<span class="wire-num">#' + num + '</span>' +
+      '<span class="wire-outlet">Budyong Online</span>' +
+    '</div>' +
+    '<div class="wire-cat">' + up.badge + '</div>' +
+    '<div class="wire-rule"></div>';
 
   var tx = document.createElement("div");
   tx.className = "txt";
@@ -1090,7 +1166,6 @@ function renderWritten(){
   head.className = "folder-head";
   head.innerHTML =
     '<div class="folder-title-group">' +
-      '<span class="folder-icon" aria-hidden="true">📰</span>' +
       '<h3>Short Updates</h3>' +
     '</div>' +
     '<span class="folder-count">' + SHORT_UPDATES.length + ' updates</span>';
@@ -1099,8 +1174,8 @@ function renderWritten(){
   var subGrid = document.createElement("div");
   subGrid.className = "story-list";
   var visibleUpdates = updatesExpanded ? SHORT_UPDATES : SHORT_UPDATES.slice(0, 5);
-  visibleUpdates.forEach(function(up){
-    subGrid.appendChild(makeUpdateCard(up));
+  visibleUpdates.forEach(function(up, idx){
+    subGrid.appendChild(makeUpdateCard(up, idx));
   });
   box.appendChild(subGrid);
 
