@@ -162,7 +162,7 @@ h2.sec-title{font:700 clamp(1.6rem,3.5vw,2.2rem)/1.15 Georgia,"Times New Roman",
   gap:14px;
 }
 
-/* 2. PHOTOS FOLDER SECTION */
+/* 2. PHOTOS & SUBFOLDER BOXES */
 .folders-wrap{
   display:flex;
   flex-direction:column;
@@ -279,28 +279,48 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   line-height:1.25;
 }
 
-/* 4. WRITTEN STORIES SECTION */
-.story-card{
-  background:var(--card);border:1px solid var(--line);padding:14px;
-  border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;
-  text-decoration:none;color:inherit;transition:border-color .2s, transform .15s;
-}
-.story-card:hover{border-color:var(--accent);transform:translateY(-2px)}
-.story-card:hover h3{color:var(--accent)}
-.story-card h3{
-  font-weight:700;
-  margin:5px 0 8px;
+/* 4. WRITTEN STORIES & TEXT-BADGE UPDATE CARDS */
+.written-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:28px;
 }
 .story-excerpt{
-  font-size:.8rem;
+  font-size:.78rem;
   color:var(--mute);
-  margin:0 0 12px;
+  margin:0 0 10px;
   line-height:1.4;
   display:-webkit-box;
   -webkit-line-clamp:3;
   line-clamp:3;
   -webkit-box-orient:vertical;
   overflow:hidden;
+  text-overflow:ellipsis;
+}
+.text-visual{
+  aspect-ratio:3/2;
+  background:var(--accent-soft);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  gap:4px;
+}
+.text-visual .cat-title{
+  font:700 .88rem/1.2 Georgia,"Times New Roman",serif;
+  text-transform:uppercase;
+  letter-spacing:.06em;
+  color:var(--accent);
+}
+.text-visual .cat-sub{
+  font-size:.66rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--mute);
 }
 
 /* FOOTER */
@@ -369,7 +389,7 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
         <div class="pill-links">
           <a href="#photos" class="primary-pill">Photos (39)</a>
           <a href="#videos">Videos (13)</a>
-          <a href="#written">Written Stories</a>
+          <a href="#written">Written Stories (23)</a>
           <a href="#multimedia">Other Outputs</a>
           <a href="mailto:your.email@example.com">Contact / Email</a>
         </div>
@@ -403,9 +423,9 @@ footer{max-width:1100px;margin:0 auto;padding:32px 20px 56px;color:var(--mute);f
     <div class="sec-header">
       <p class="eyebrow">03 • Print & Digital Articles</p>
       <h2 class="sec-title">Written Stories</h2>
-      <p class="sec-desc">News reports, profiles, and in-depth feature articles written for student and regional publications.</p>
+      <p class="sec-desc">Published feature articles, sports reports, literary pieces, and campus/regional news updates.</p>
     </div>
-    <div class="story-list" id="story-list"></div>
+    <div class="written-wrap" id="written-wrap"></div>
   </section>
 
   <!-- SECTION 5: OTHER JOURNALISM OUTPUTS (MULTIMEDIA) -->
@@ -450,7 +470,7 @@ themeBtn.onclick = function() {
 };
 
 /* =========================================================
-1. PHOTOS DATA (ADD title AND date TO EACH ITEM)
+   1. PHOTOS DATA (39 UNIQUE LINKS ORGANIZED IN FOLDERS)
    ========================================================= */
 var B = "https://www.facebook.com/share/";
 var FOLDERS = [
@@ -475,7 +495,7 @@ var FOLDERS = [
       { id: "u16", link: "p/1E6ffnsJaW/", title: "In celebration of Arts Month, Bicol University Sining Kontemporaryo, Arte", date: "February 23, 2026" },
       { id: "u17", link: "p/1DsTHwWfEM/", title: "Over 10,000 Pathfit students led by the Institute of Physical Education, Sports", date: "October 21, 2026" },
       { id: "u18", link: "p/14zwiDmJzBQ/", title: "Several Bicol University College of Arts and Letters (Bucal) students gathered for", date: "September 11, 2026" },
-      { id: "u19", link: "p/1A8KuQvBwy/", title: "𝗠𝗴𝗮 𝗲𝘀𝘁𝘂𝗱𝘆𝗮𝗻𝘁𝗲 𝗻𝗴 𝗕𝗨, 𝗻𝗮𝗴𝗸𝗮𝗶𝘀𝗮 𝘀𝗮 𝗸𝗶𝗹𝗼𝘀-𝗽𝗿𝗼𝘁𝗲𝘀𝘁𝗮 𝗸𝗼𝗻𝘁𝗿𝗮 𝟰𝟵𝘁𝗵 𝗔𝗦𝗘𝗔𝗡 𝗦𝘂𝗺𝗺𝗶𝘁, 𝗣𝗮𝘅 𝗦𝗶𝗹𝗶𝗰𝗮", date: "November 16, 2026" },
+      { id: "u19", link: "p/1A8KuQvBwy/", title: "Mga estudyante ng BU, nagkaisa sa kilos-protesta kontra 49th ASEAN Summit, Pax Silica", date: "November 16, 2026" },
       { id: "u20", link: "1dTno3cSXr/", title: "The Bicol Organization of Neo-Journalists (BONJour) held an early commemoration", date: "November 10, 2026" },
       { id: "u21", link: "p/1Lu2DcTw9y/", title: "The Institute of Physical Education, Sports and Recreation (IPESR) cancelled the", date: "October 17, 2026" }
     ]
@@ -488,9 +508,9 @@ var FOLDERS = [
       { id: "s03", link: "p/19Lw9dTG9c/", title: "The Bicol University College of Arts and Letters (BUCAL) Men's", date: "October 23, 2025" },
       { id: "s04", link: "p/1Duz3vdLHB/", title: "Bicol University College of Arts and Letters (BUCAL) secured two (2)", date: "October 23, 2025" },
       { id: "s05", link: "p/19pw1wGhvp/", title: "The Bicol University College of Arts and Letters (Bucal) placed sixth overall in the women's 4x400m relay at the BU Sports Complex, Friday, Sept. 18.", date: "September 19, 2026" },
-      { id: "s06", link: "p/1CSoGFS7Pb/", title: "College of Arts and Letters’ (CAL) Javelin thrower, Christian Benedito, clinched the bronze medal in the athletics men's division finals on Friday, Sept. ", date: "September 19, 2026" },
+      { id: "s06", link: "p/1CSoGFS7Pb/", title: "College of Arts and Letters’ (CAL) Javelin thrower, Christian Benedito, clinched the bronze medal in the athletics men's division finals on Friday, Sept.", date: "September 19, 2026" },
       { id: "s07", link: "p/19rJvrnxBJ/", title: "College of Arts and Letters (CAL) athletics delegate Mike Añonuevo", date: "September 19, 2026" },
-      { id: "s08", link: "p/1AX4XEY9db/", title: " Ayre Guiriba clinched first gold and silver in swimming for College", date: "October 23, 2025" }
+      { id: "s08", link: "p/1AX4XEY9db/", title: "Ayre Guiriba clinched first gold and silver in swimming for College", date: "October 23, 2025" }
     ]
   },
   {
@@ -498,20 +518,20 @@ var FOLDERS = [
     items: [
       { id: "b01", link: "p/1EKa2HZJ8g/", title: "One of the last three (3) sets of the Virgin Labfest (VLF) 2026:", date: "July 26, 2026" },
       { id: "b02", link: "p/16RuV6JsKMq/", title: "Sa pangunguna ni Ramon Rescovilla, Pangulo ng Condor-Piston Bicol,", date: "October 10, 2026" },
-      { id: "b03", link: "p/18Xhr7WtZN/", title: "𝗜𝗯𝗮’𝘁 𝗶𝗯𝗮𝗻𝗴 𝘀𝗲𝗸𝘁𝗼𝗿 𝘀𝗮 𝗟𝗲𝗴𝗮𝘇𝗽𝗶, 𝗶𝗸𝗶𝗻𝗮𝘀𝗮 𝗮𝗻𝗴 𝗸𝗶𝗹𝗼𝘀-𝗽𝗿𝗼𝘁𝗲𝘀𝘁𝗮 𝘀𝗮 𝗮𝗿𝗮𝘄 𝗻𝗴 𝗦𝗢𝗡𝗔", date: "July 27, 2026" },
-      { id: "b04", link: "p/17YkrSS3tV/", title: "𝗞𝗼𝗻𝘀𝘂𝗹𝘁𝗮𝘀𝘆𝗼𝗻 𝘀𝗮 𝗺𝗴𝗮 𝗴𝘂𝗿𝗼 𝗶𝗱𝗶𝗻𝗮𝗼𝘀 𝗻𝗴 𝗔𝗖𝗧 𝗧𝗲𝗮𝗰𝗵𝗲𝗿𝘀 𝗣𝗮𝗿𝘁𝘆𝗹𝗶𝘀𝘁 𝘀𝗮 𝗔𝗹𝗯𝗮𝘆", date: "May 21, 2026" },
+      { id: "b03", link: "p/18Xhr7WtZN/", title: "Iba’t ibang sektor sa Legazpi, ikinasa ang kilos-protesta sa araw ng SONA", date: "July 27, 2026" },
+      { id: "b04", link: "p/17YkrSS3tV/", title: "Konsultasyon sa mga guro idinaos ng ACT Teachers Partylist sa Albay", date: "May 21, 2026" },
       { id: "b05", link: "p/1C5rEL5Zqf/", title: "Isang kilos-protesta ang ginanap ng Association of Democratic Labor", date: "May 02, 2026" },
-      { id: "b06", link: "p/1CouRuKrKL/", title: "𝗣𝗶𝘀𝘁𝗼𝗻-𝗕𝗶𝗰𝗼𝗹, 𝗻𝗮𝗴𝘀𝗮𝗴𝗮𝘄𝗮 𝗻𝗴 𝘁𝗶𝗴𝗶𝗹-𝗽𝗮𝘀𝗮𝗱𝗮 𝘀𝗮 𝗔𝗹𝗯𝗮𝘆", date: "March 26, 2026" },
-      { id: "b07", link: "p/18j9gnd6c7/", title: "𝗗𝗮𝗹𝗮𝘄𝗮𝗻𝗴 𝗮𝗿𝗮𝘄 𝗻𝗮 𝘁𝗿𝗮𝗻𝘀𝗽𝗼𝗿𝘁 𝘀𝘁𝗿𝗶𝗸𝗲 𝗻𝗴 𝗺𝗴𝗮 𝗝𝗲𝗲𝗽𝗻𝗲𝘆 𝗱𝗿𝗶𝘃𝗲𝗿𝘀 𝗮𝘁 𝗢𝗽𝗲𝗿𝗮𝘁𝗼𝗿𝘀 𝗶𝗸𝗶𝗻𝗮𝘀𝗮 𝘀𝗮 𝗗𝗮𝗿𝗮𝗴𝗮, 𝗔𝗹𝗯𝗮𝘆", date: "March 19, 2026" },
-      { id: "b08", link: "p/198xv7EvR9/", title: "𝗞𝗮𝗯𝗮𝘁𝗮𝗮𝗻 𝗣𝗮𝗿𝘁𝘆𝗹𝗶𝘀𝘁-𝗕𝗶𝗰𝗼𝗹, 𝗻𝗮𝗴𝗵𝗮𝗶𝗻 𝗻𝗴 𝗽𝗼𝗿𝗺𝗮𝗹 𝗻𝗮 𝘂𝗹𝗮𝘁 𝗮𝘁 𝗸𝗼𝗻𝘀𝘂𝗹𝘁𝗮𝘀𝘆𝗼𝗻 𝘀𝗮 𝘂𝗺𝗮𝗻𝗼’𝘆 𝗽𝗼𝗿𝗺𝗮 𝗻𝗴 𝗿𝗲𝗱𝘁𝗮𝗴𝗴𝗶𝗻𝗴", date: "March 05, 2026" },
-      { id: "b09", link: "p/1RZNUa1jJj/", title: "𝗠𝗴𝗮 𝗿𝗮𝗹𝗶𝘆𝗶𝘀𝘁𝗮 𝘀𝗮 𝗟𝗲𝗴𝗮𝘇𝗽𝗶 𝗴𝗶𝗻𝘂𝗻𝗶𝘁𝗮 𝗮𝗻𝗴 𝗶𝗸𝗮-𝟰𝟬 𝗮𝗻𝗶𝗯𝗲𝗿𝘀𝗮𝗿𝘆𝗼 𝗻𝗴 𝗘𝗗𝗦𝗔 𝗣𝗲𝗼𝗽𝗹𝗲 𝗣𝗼𝘄𝗲𝗿 𝘀𝗮 𝗔𝗹𝗯𝗮𝘆", date: "February 25, 2026" },
-      { id: "b10", link: "p/19wLiDPKYG/", title: "𝗖𝗼𝗻𝗱𝗼𝗿-𝗣𝗶𝘀𝘁𝗼𝗻 𝗶𝗱𝗶𝗻𝗮𝗼𝘀 𝗮𝗻𝗴 𝗶𝗸𝗮-𝟵 𝗻𝗮 𝗽𝗮𝗻𝗴𝗸𝗮𝗹𝗮𝗵𝗮𝘁𝗮𝗻𝗴 𝗽𝗮𝗴𝗽𝘂𝗽𝘂𝗹𝗼𝗻𝗴 𝘀𝗮 𝗔𝗹𝗯𝗮𝘆", date: "October 10, 2026" }
+      { id: "b06", link: "p/1CouRuKrKL/", title: "Piston-Bicol, nagsagawa ng tigil-pasada sa Albay", date: "March 26, 2026" },
+      { id: "b07", link: "p/18j9gnd6c7/", title: "Dalawang araw na transport strike ng mga Jeepney drivers at Operators ikinasa sa Daraga, Albay", date: "March 19, 2026" },
+      { id: "b08", link: "p/198xv7EvR9/", title: "Kabataan Partylist-Bicol, naghain ng pormal na ulat at konsultasyon sa umano’y porma ng redtagging", date: "March 05, 2026" },
+      { id: "b09", link: "p/1RZNUa1jJj/", title: "Mga raliyista sa Legazpi ginunita ang ika-40 anibersaryo ng EDSA People Power sa Albay", date: "February 25, 2026" },
+      { id: "b10", link: "p/19wLiDPKYG/", title: "Condor-Piston idinaos ang ika-9 na pangkalahatang pagpupulong sa Albay", date: "October 10, 2026" }
     ]
   }
 ];
 
 /* =========================================================
-2. VIDEOS DATA (13 PUBLISHED VIDEOS)
+   2. VIDEOS DATA (13 PUBLISHED VIDEOS)
    ========================================================= */
 var VIDEOS = [
   {
@@ -565,7 +585,7 @@ var VIDEOS = [
   {
     id: "v07",
     type: "Statement",
-    title: "Consultative assembly of Alliance...",
+    title: "Consultative assembly of Alliance of Concerned Teachers (ACT) Partylist in Legazpi City, Albay",
     role: "VIDEOGRAPHED • EDITED",
     date: "May 21, 2026 • Budyong Online",
     url: "https://www.facebook.com/share/v/19xz7xWtrQ/"
@@ -621,27 +641,180 @@ var VIDEOS = [
 ];
 
 /* =========================================================
-3. WRITTEN STORIES DATA (EDIT YOUR ARTICLES HERE)
+   3. WRITTEN STORIES DATA (MAIN ARTICLES + SHORT UPDATES)
    ========================================================= */
-var STORIES = [
+var MAIN_STORIES = [
   {
-    title: "Add Your Feature or News Article Headline Here",
-    outlet: "Budyong Online • Feature",
-    date: "2026",
-    excerpt: "Write a short 1–2 sentence summary or lead of your written story so editors and readers know what the article is about.",
-    url: "https://www.facebook.com/"
+    id: "w01",
+    title: "Sweet and Sour Life: How ‘Kiwot’ Conserve Bicol’s Biodiversity",
+    outlet: "Environment • Bicol Daily News",
+    date: "May 12, 2026",
+    excerpt: "Despite the Bicol region’s exposure to typhoons and volcanic eruptions, Kiwot (Tetragonula biroi) bees are proving to be not just resilient survivors but key players in conserving biodiversity as native pollinators.",
+    url: "https://bicoldailynews.wordpress.com/2026/05/12/sweet-and-sour-life-how-kiwot-conserve-bicols-biodiversity/?fbclid=IwVERDUAV-CDtleHRuA2FlbQIxMABwZG9mBXNydGMGYXBwX2lkDDM1MDY4NTUzMTcyOAABHyiUFjT5mzr9QkKPPuBdSlpiMK6s2ejzZC-PIlhSqX7WqhQmlFyt5JkBzyAw_aem_Vri3VEs_OcSRVs9GAF1p2A"
   },
   {
-    title: "Second Written Story Headline",
-    outlet: "Pamana • Culture",
-    date: "2026",
-    excerpt: "A brief summary of your reporting, interviews, and key angle for this piece.",
-    url: "https://ang-pamana.github.io/pamana/"
+    id: "w02",
+    title: "Bicol University College of Arts and Letters (Bucal) swimming delegate, Ayre Guiriba, bagged two medals yesterday, Sept. 17, at the BU 50-meter swimming pool.",
+    outlet: "Sports • Budyong Online",
+    date: "September 18, 2026",
+    excerpt: "Communication student Guiriba clinched the gold and bronze medals in the 200-meter breaststroke and 400-meter individual medley, respectively.",
+    url: "https://www.facebook.com/share/p/1A4z2arrPh/"
+  },
+  {
+    id: "w03",
+    title: "Tuwa na Dala ng Pagkataya",
+    outlet: "Literary • Budyong Online",
+    date: "November 13, 2025",
+    excerpt: "",
+    url: "https://www.facebook.com/share/p/1Bb4ioLDVv/"
+  }
+];
+
+var SHORT_UPDATES = [
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "Two examinees from Bicol University (BU)-Legazpi ranked 6th and 7th on the November 2026 Midwives Licensure Examination, the Professional Regulation Commission announced on Wednesday, Nov. 11.",
+    date: "November 11, 2026",
+    url: "https://www.facebook.com/share/p/1Fxw4HHQZ6/"
+  },
+  {
+    badge: "News Update",
+    outlet: "News Update • Budyong Online",
+    title: "The Commission on Elections (Comelec) officially proclaimed Gabriela Women's Party as the 64th party-list to secure a seat in the House of Representatives, Wednesday, Sept. 17, at Palacio del Gobernador in Intramuros, Manila.",
+    date: "September 17, 2026",
+    url: "https://www.facebook.com/share/p/1E2H66gt6D/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "All Bicol University (BU) students are authorized and excused from their classes to attend PagBUnyag: Pista ng Pagsalubong 2026 on Aug. 13-14 at the BU Commencement Grounds, according to the Office of the President.",
+    date: "August 12, 2026",
+    url: "https://www.facebook.com/share/p/1bEKjcGmdf/"
+  },
+  {
+    badge: "News Update",
+    outlet: "News Update • Budyong Online",
+    title: "The Senate elected new committee chairpersons on Wednesday, June 3, after declaring a quorum amid leadership changes.",
+    date: "June 03, 2026",
+    url: "https://www.facebook.com/share/p/18utssCNi5/"
+  },
+  {
+    badge: "News Update",
+    outlet: "News Update • Budyong Online",
+    title: "Cavite 4th District Representative Francisco ‘Kiko’ Barzaga has been officially expelled by the House of Representatives with a 265-14-8 vote, Tuesday, June 2.",
+    date: "June 02, 2026",
+    url: "https://www.facebook.com/share/p/19CUh4Vqa6/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "Bicol University-Daraga recorded a 76.92 percent passing rate in the May 2026 Certified Public Accountant Licensure Examination (CPALE), with 40 out of 52 examinees passing the boards, according to the Professional Regulation Commission (PRC) Tuesday, June 2.",
+    date: "June 02, 2026",
+    url: "https://www.facebook.com/share/p/1GhUvGDiZQ/"
+  },
+  {
+    badge: "News Update",
+    outlet: "News Update • Budyong Online",
+    title: "Dalawang araw na tigil-pasada simula Abril 21-22 ang muling gaganapin sa Bicol, ayon sa pahayag ng presidente ng Condol Piston Bicol Ramon Rescovilla, Lunes, Abril 20.",
+    date: "April 20, 2026",
+    url: "https://www.facebook.com/share/p/19ivTcPuL6/"
+  },
+  {
+    badge: "News Update",
+    outlet: "News Update • Budyong Online",
+    title: "All face-to-face classes in Daraga are suspended on Friday, Mar. 13, following the scheduled power interruption, Mayor Victor Perete announced Thursday, Mar. 12.",
+    date: "March 12, 2026",
+    url: "https://www.facebook.com/share/p/19rNh42hAe/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "The Bicol University College of Arts and Letters (Bucal) began the second semester onsite enrollment today, Jan. 5, at the New CAL lobby.",
+    date: "January 05, 2026",
+    url: "https://www.facebook.com/share/p/18B8YNUCAp/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "Bicol University (BU) extended all classes for the first semester of academic year 2025-2026 until Dec. 21 due to multiple weather-related suspensions and the observance of local and national holidays, Friday, Dec. 12.",
+    date: "December 12, 2025",
+    url: "https://www.facebook.com/share/p/1cMPzcPvu7/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "Bicol University Guinobatan (BUG) ranked eighth among schools with 40-99 examinees in the November 2025 Agriculturist Licensure Examination (ALE), the Professional Regulation Commission (PRC) announced, Tuesday, Dec. 2.",
+    date: "December 02, 2025",
+    url: "https://www.facebook.com/share/p/1HyygnSWiE/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "All Bicol University (BU) students who will be attending the Mr. and Ms. Bicol University (MMBU) 2025 are excused from their classes starting at 3 p.m., Monday, Dec. 1, as directed by the BU Office of the President (BU-OP).",
+    date: "December 01, 2025",
+    url: "https://www.facebook.com/share/p/1CPbNXLVSg/"
+  },
+  {
+    badge: "Weather Update",
+    outlet: "Weather Update • Budyong Online",
+    title: "Pagasa raised Tropical Cyclone Wind Signal (TCWS) No. 1 in all provinces in Bicol as Typhoon \"Uwan\" approached the Philippine Area of Responsibility (PAR) on Friday, Nov. 7, and is expected to enter by early Saturday, Nov. 8.",
+    date: "November 07, 2025",
+    url: "https://www.facebook.com/share/p/1JKNgpVXoC/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "Bicol University (BU) Daraga ranked first in the October 2025 Certified Public Accountant Licensure Examination (CPALE), posting a passing rate of 84.85 percentage with 56 out of 66 examinees passing, as per the Professional Regulation Commission (PRC), Tuesday, Nov. 4.",
+    date: "November 04, 2025",
+    url: "https://www.facebook.com/share/p/1RXBWiQzBi/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "The Bicol University Office of Student Affairs and Services (BU-OSAS) is facilitating a Psychological First Aid (PFA) and Critical Stress Debriefing (CSID) sessions, both online and in-person, Tuesday, Oct. 21.",
+    date: "October 21, 2025",
+    url: "https://www.facebook.com/share/p/1FdywqaH2T/"
+  },
+  {
+    badge: "University Update",
+    outlet: "University Update • Budyong Online",
+    title: "Bicol University (BU)-Legazpi achieved a 100 percent passing rate with two (2) examinees in the October 2025 Physicians Licensure Examination (PLE), while BU-Daraga recorded an 85.71% passing rate with 35 examinees, as per the Professional Regulation Commission (PRC), Thursday, Oct. 16.",
+    date: "October 17, 2025",
+    url: "https://www.facebook.com/share/p/18X8XxpEpB/"
+  },
+  {
+    badge: "Weather Update",
+    outlet: "Weather Update • Budyong Online",
+    title: "As of 8:00 a.m. today, the low-pressure area (LPA) inside the Philippine Area of Responsibility (PAR), has developed into Tropical Depression \"Paolo\" currently located east of Catanduanes according to Pagasa.",
+    date: "October 01, 2025",
+    url: "https://www.facebook.com/share/p/1EEar3iyBN/"
+  },
+  {
+    badge: "News Update",
+    outlet: "News Update • Budyong Online",
+    title: "The Senate Committee on Finance approved the Office of the Vice President's (OVP) ₱902.895-million budget for 2026 in less than an hour, Monday, Sept. 29, clearing it for plenary consideration.",
+    date: "September 29, 2025",
+    url: "https://www.facebook.com/share/p/1EAvwbzgLz/"
+  },
+  {
+    badge: "Weather Update",
+    outlet: "Weather Update • Budyong Online",
+    title: "With the improvement of weather in Albay, the decampment of evacuees will begin at 1 p.m., Friday, Sept. 26, with safety verifications from C/MDRRMOs, in adherence to Apsemo Advisory 2025-35.",
+    date: "September 26, 2025",
+    url: "https://www.facebook.com/share/p/1ENqpzq7Fx/"
+  },
+  {
+    badge: "News Update",
+    outlet: "News Update • Budyong Online",
+    title: "In less than an hour, the House committee on appropriations approved the proposed P903-million budget of the Office of the Vice President (OVP) for 2026.",
+    date: "September 16, 2025",
+    url: "https://www.facebook.com/share/p/1FQEMBK2Px/"
   }
 ];
 
 /* =========================================================
-4. OTHER JOURNALISM / MULTIMEDIA OUTPUTS
+   4. OTHER JOURNALISM / MULTIMEDIA OUTPUTS
    ========================================================= */
 var MULTIMEDIA = [
   {
@@ -820,18 +993,137 @@ VIDEOS.forEach(function(v){
   vGrid.appendChild(makeThumbCard(v, v.role, v.date, "Video thumbnail"));
 });
 
-// Render Written Stories
-var sList = document.getElementById("story-list");
-STORIES.forEach(function(st){
+// Render Written Stories (Main Featured Articles + Collapsible Short Updates Subfolder)
+var writtenWrap = document.getElementById("written-wrap"),
+    updatesExpanded = false;
+
+function makeMainStoryCard(st){
   var a = document.createElement("a");
-  a.className = "story-card";
+  a.className = "card";
   a.href = st.url;
   a.target = "_blank";
   a.rel = "noopener";
   a.title = st.title;
-  a.innerHTML = '<div><p class="eyebrow" style="margin:0">' + st.outlet + '</p><h3>' + st.title + '</h3><p class="story-excerpt">' + st.excerpt + '</p></div><p class="meta">' + st.date + ' → Read article</p>';
-  sList.appendChild(a);
-});
+
+  var ph = document.createElement("div");
+  ph.className = "ph";
+  attachSmartImage(ph, st.thumb || st.id, st.outlet);
+
+  var tx = document.createElement("div");
+  tx.className = "txt";
+
+  var top = document.createElement("div");
+  var tp = document.createElement("p");
+  tp.className = "type-label";
+  tp.textContent = st.outlet;
+  top.appendChild(tp);
+
+  var h = document.createElement("h3");
+  h.textContent = st.title;
+  top.appendChild(h);
+
+  if (st.excerpt) {
+    var ex = document.createElement("p");
+    ex.className = "story-excerpt";
+    ex.textContent = st.excerpt;
+    top.appendChild(ex);
+  }
+
+  var m = document.createElement("p");
+  m.className = "meta";
+  m.textContent = st.date + " → Read article";
+
+  tx.appendChild(top);
+  tx.appendChild(m);
+  a.appendChild(ph);
+  a.appendChild(tx);
+  return a;
+}
+
+function makeUpdateCard(up){
+  var a = document.createElement("a");
+  a.className = "card";
+  a.href = up.url;
+  a.target = "_blank";
+  a.rel = "noopener";
+  a.title = up.title;
+
+  var vis = document.createElement("div");
+  vis.className = "text-visual";
+  vis.innerHTML =
+    '<span class="cat-title">' + up.badge + '</span>' +
+    '<span class="cat-sub">Budyong Online</span>';
+
+  var tx = document.createElement("div");
+  tx.className = "txt";
+
+  var h = document.createElement("h4");
+  h.textContent = up.title;
+
+  var m = document.createElement("p");
+  m.className = "meta";
+  m.textContent = up.date;
+
+  tx.appendChild(h);
+  tx.appendChild(m);
+  a.appendChild(vis);
+  a.appendChild(tx);
+  return a;
+}
+
+function renderWritten(){
+  writtenWrap.innerHTML = "";
+
+  // 1. Top 3 Main Written Articles (with photos w01 - w03)
+  var mainGrid = document.createElement("div");
+  mainGrid.className = "story-list";
+  MAIN_STORIES.forEach(function(st){
+    mainGrid.appendChild(makeMainStoryCard(st));
+  });
+  writtenWrap.appendChild(mainGrid);
+
+  // 2. Subfolder: Short Updates (20 items, latest to earliest)
+  var box = document.createElement("div");
+  box.className = "folder-box";
+
+  var head = document.createElement("div");
+  head.className = "folder-head";
+  head.innerHTML =
+    '<div class="folder-title-group">' +
+      '<span class="folder-icon" aria-hidden="true">📰</span>' +
+      '<h3>Short Updates</h3>' +
+    '</div>' +
+    '<span class="folder-count">' + SHORT_UPDATES.length + ' updates</span>';
+  box.appendChild(head);
+
+  var subGrid = document.createElement("div");
+  subGrid.className = "story-list";
+  var visibleUpdates = updatesExpanded ? SHORT_UPDATES : SHORT_UPDATES.slice(0, 5);
+  visibleUpdates.forEach(function(up){
+    subGrid.appendChild(makeUpdateCard(up));
+  });
+  box.appendChild(subGrid);
+
+  if (SHORT_UPDATES.length > 5) {
+    var foot = document.createElement("div");
+    foot.className = "folder-footer";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "view-more-btn";
+    var remaining = SHORT_UPDATES.length - 5;
+    btn.textContent = updatesExpanded ? "Show less" : "View more (+" + remaining + ")";
+    btn.onclick = function(){
+      updatesExpanded = !updatesExpanded;
+      renderWritten();
+    };
+    foot.appendChild(btn);
+    box.appendChild(foot);
+  }
+
+  writtenWrap.appendChild(box);
+}
+
+renderWritten();
 
 // Render Multimedia
 var mGrid = document.getElementById("multi-grid");
