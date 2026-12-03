@@ -202,7 +202,7 @@ h2.sec-title{
   gap:14px;
 }
 
-/* 2. PHOTOS & SUBFOLDER BOXES */
+/* FOLDER BOXES (PHOTOS, WRITTEN SUBFOLDER, OTHER OUTPUTS) */
 .folders-wrap{
   display:flex;
   flex-direction:column;
@@ -259,8 +259,37 @@ a.card{
 }
 a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
 a.card:hover h4, a.card:hover h3{color:var(--accent)}
-.ph{aspect-ratio:3/2;background:var(--card);border-bottom:1px solid var(--line);display:grid;place-items:center;color:var(--mute);font-size:.78rem;overflow:hidden}
+.ph{
+  aspect-ratio:3/2;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  color:var(--mute);
+  font-size:.78rem;
+  overflow:hidden;
+}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* PRINT JOURNALISM FULL-PAGE COVER RATIO (PORTRAIT BROADSHEET / MAGAZINE) */
+.ph-print{
+  aspect-ratio:1 / 1.414;
+  background:var(--bg-soft);
+  border-bottom:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  padding:8px;
+  overflow:hidden;
+}
+.ph-print img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  border-radius:3px;
+  box-shadow:0 3px 10px rgba(0,0,0,.14);
+}
+
 .txt{padding:10px 11px 12px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
 
 /* STRICT 2-DECK (2-LINE) LIMIT WITH ELLIPSIS (...) ACROSS ALL CARDS */
@@ -388,6 +417,18 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   opacity:.75;
 }
 
+/* EMPTY FOLDER PLACEHOLDER */
+.empty-folder-note{
+  text-align:center;
+  color:var(--mute);
+  font-size:.88rem;
+  padding:22px 12px;
+  background:var(--card);
+  border:1px dashed var(--line);
+  border-radius:8px;
+  margin:0;
+}
+
 /* FOOTER */
 footer{
   max-width:1100px;
@@ -489,7 +530,7 @@ footer{
         <a href="#photos" class="primary-pill">Photos (39)</a>
         <a href="#videos">Videos (13)</a>
         <a href="#written">Written Stories (23)</a>
-        <a href="#multimedia">Other Outputs</a>
+        <a href="#multimedia">Other Outputs (7)</a>
         <a href="mailto:your.email@example.com">Contact / Email</a>
       </div>
     </div>
@@ -526,14 +567,14 @@ footer{
     <div class="written-wrap" id="written-wrap"></div>
   </section>
 
-  <!-- SECTION 5: OTHER JOURNALISM OUTPUTS (MULTIMEDIA) -->
+  <!-- SECTION 5: OTHER JOURNALISM OUTPUTS (3 FOLDERS) -->
   <section id="multimedia" style="border-bottom:none;">
     <div class="sec-header">
       <p class="eyebrow">04 • Special Projects</p>
       <h2 class="sec-title">Other Journalism Outputs</h2>
-      <p class="sec-desc">Web portals, editorial layouts, interactive stories, and collaborative multimedia projects.</p>
+      <p class="sec-desc">Print layouts, broadsheets, magazines, web publications, and multimedia journalism productions.</p>
     </div>
-    <div class="multi-grid" id="multi-grid"></div>
+    <div class="folders-wrap" id="other-folders-wrap"></div>
   </section>
 
 </div>
@@ -763,7 +804,7 @@ var MAIN_STORIES = [
     title: "Tuwa na Dala ng Pagkataya",
     outlet: "Literary • Budyong Online",
     date: "November 13, 2025",
-    excerpt: "Sa tuwing papalapit na ang dapithapon, ang lumang kalsada na mahinahon, ay napupuno ng ingay at kasiyahan, dala ng mga paslit na tanging laro ang nasa isipan.",
+    excerpt: "",
     url: "https://www.facebook.com/share/p/1Bb4ioLDVv/"
   }
 ];
@@ -892,48 +933,120 @@ var SHORT_UPDATES = [
 ];
 
 /* =========================================================
-   4. OTHER JOURNALISM / MULTIMEDIA OUTPUTS
+   4. OTHER JOURNALISM OUTPUTS (3 FOLDERS)
    ========================================================= */
-var MULTIMEDIA = [
+var OTHER_FOLDERS = [
   {
-    id: "multi-pamana",
-    title: "Pamana — Bicol Regional Cultural Portal",
-    role: "Web Development • Editorial Design",
-    date: "2026 • Bicol University Journalism",
-    url: "https://ang-pamana.github.io/pamana/"
+    name: "Print Journalism",
+    isPrint: true,
+    items: [
+      {
+        id: "p01",
+        type: "Newspaper",
+        title: "Newspaper Broadsheet Issue",
+        role: "Layout Artist • Opinion Writer",
+        meta: "Interactive Flipbook → Open issue",
+        url: "https://heyzine.com/flip-book/c15f7d04c4.html"
+      },
+      {
+        id: "p02",
+        type: "Newspaper",
+        title: "Newspaper Broadsheet Issue",
+        role: "Layout Artist • Opinion Writer",
+        meta: "Interactive Flipbook → Open issue",
+        url: "https://heyzine.com/flip-book/be04c3b5b1.html"
+      },
+      {
+        id: "p03",
+        type: "Magazine",
+        title: "Editorial Magazine Issue",
+        role: "Layout Artist (with Joseph Benedict Bernardino)",
+        meta: "Interactive Flipbook → Open magazine",
+        url: "https://heyzine.com/flip-book/bbbcdee142.html"
+      },
+      {
+        id: "p04",
+        type: "Newspaper",
+        title: "Newspaper Broadsheet Issue",
+        role: "Layout Artist",
+        meta: "Interactive Flipbook → Open issue",
+        url: "https://heyzine.com/flip-book/1edaf4adfd.html"
+      },
+      {
+        id: "p05",
+        type: "Newspaper • Opinion Section",
+        title: "Newspaper (Opinion Section Only)",
+        role: "Layout Artist • Writer",
+        meta: "Interactive Flipbook → Open section",
+        url: "https://heyzine.com/flip-book/e2b9ede0a0.html"
+      }
+    ]
   },
   {
-    id: "multi-02",
-    title: "Add Infographic, Podcast, or Publication Layout",
-    role: "Layout & Multimedia Production",
-    date: "2026",
-    url: "https://www.facebook.com/"
+    name: "Digital Journalism",
+    isPrint: false,
+    items: [
+      {
+        id: "d01",
+        type: "Website Development",
+        title: "Pamana",
+        role: "Publisher • Developer",
+        meta: "ang-pamana.github.io/pamana → Visit site",
+        url: "https://ang-pamana.github.io/pamana/"
+      },
+      {
+        id: "d02",
+        type: "Website Development",
+        title: "Kadunong Magazine",
+        role: "Publisher • Creative Director (with Joseph Benedict Bernardino)",
+        meta: "kadunong.my.canva.site → Visit site",
+        url: "https://kadunong.my.canva.site/"
+      }
+    ]
+  },
+  {
+    name: "Multimedia Journalism",
+    isPrint: false,
+    items: []
   }
 ];
 
 /* =========================================================
-   RENDER FUNCTIONS (WITH AUTO EXTENSION FALLBACK)
+   RENDER FUNCTIONS (WITH AUTO EXTENSION & HEYZINE FALLBACK)
    ========================================================= */
 var foldersWrap = document.getElementById("folders-wrap"),
     expandedFolders = {};
 
-function attachSmartImage(ph, idOrPath, fallbackLabel){
+function getHeyzineCoverCandidates(url){
+  var m = url && url.match(/heyzine\.com\/flip-book\/([a-zA-Z0-9_-]+)\.html/);
+  if (!m) return [];
+  var hid = m[1];
+  return [
+    "https://cdnc.heyzine.com/flip-book/cover/" + hid + ".jpg",
+    "https://cdnc.heyzine.com/files/uploaded/v2/" + hid + ".jpg"
+  ];
+}
+
+function attachSmartImage(ph, idOrPath, fallbackLabel, extraUrls){
   var im = document.createElement("img");
   im.alt = fallbackLabel;
   im.loading = "lazy";
 
-  var candidates;
+  var candidates = [];
+  if (extraUrls && extraUrls.length) {
+    candidates = candidates.concat(extraUrls);
+  }
   if (idOrPath.indexOf(".") !== -1) {
-    candidates = [idOrPath];
+    candidates.push(idOrPath);
   } else {
     var base = "images/" + idOrPath;
-    candidates = [
+    candidates.push(
       base + ".jpg",
       base + ".JPG",
       base + ".jpeg",
       base + ".png",
       base + ".jpg.jpg"
-    ];
+    );
   }
 
   var idx = 0;
@@ -1026,18 +1139,19 @@ function renderFolders(){
 
 renderFolders();
 
-// Helper for Videos & Multimedia cards
-function makeThumbCard(item, badgeText, metaText, fallbackLabel){
+// Helper for Videos & Other Journalism Output cards
+function makeThumbCard(item, badgeText, metaText, fallbackLabel, isPrint){
   var a = document.createElement("a");
   a.className = "card";
   a.href = item.url;
   a.target = "_blank";
   a.rel = "noopener";
-  if (item.title) a.title = item.title;
+  if (item.title) a.title = item.title + (item.role ? " — " + item.role : "");
 
   var ph = document.createElement("div");
-  ph.className = "ph";
-  attachSmartImage(ph, item.thumb || item.id, fallbackLabel);
+  ph.className = isPrint ? "ph-print" : "ph";
+  var heyzineCovers = getHeyzineCoverCandidates(item.url);
+  attachSmartImage(ph, item.thumb || item.id, fallbackLabel, heyzineCovers);
 
   var tx = document.createElement("div");
   tx.className = "txt";
@@ -1068,7 +1182,7 @@ function makeThumbCard(item, badgeText, metaText, fallbackLabel){
 // Render Videos
 var vGrid = document.getElementById("video-grid");
 VIDEOS.forEach(function(v){
-  vGrid.appendChild(makeThumbCard(v, v.role, v.date, "Video thumbnail"));
+  vGrid.appendChild(makeThumbCard(v, v.role, v.date, "Video thumbnail", false));
 });
 
 // Render Written Stories (Main Featured Articles + Uniform Purple Short Updates Subfolder)
@@ -1207,11 +1321,66 @@ function renderWritten(){
 
 renderWritten();
 
-// Render Multimedia
-var mGrid = document.getElementById("multi-grid");
-MULTIMEDIA.forEach(function(mu){
-  mGrid.appendChild(makeThumbCard(mu, mu.role, mu.date, "Project preview"));
-});
+// Render Other Journalism Outputs (3 Folders: Print, Digital, Multimedia)
+var otherFoldersWrap = document.getElementById("other-folders-wrap"),
+    expandedOther = {};
+
+function renderOtherOutputs(){
+  otherFoldersWrap.innerHTML = "";
+
+  OTHER_FOLDERS.forEach(function(folder){
+    var box = document.createElement("div");
+    box.className = "folder-box";
+
+    var head = document.createElement("div");
+    head.className = "folder-head";
+    head.innerHTML =
+      '<div class="folder-title-group">' +
+        '<h3>' + folder.name + '</h3>' +
+      '</div>' +
+      '<span class="folder-count">' + folder.items.length + (folder.items.length === 1 ? ' output' : ' outputs') + '</span>';
+    box.appendChild(head);
+
+    if (!folder.items.length) {
+      var note = document.createElement("p");
+      note.className = "empty-folder-note";
+      note.textContent = "Multimedia journalism outputs coming soon.";
+      box.appendChild(note);
+      otherFoldersWrap.appendChild(box);
+      return;
+    }
+
+    var grid = document.createElement("div");
+    grid.className = "multi-grid";
+    var isExpanded = !!expandedOther[folder.name];
+    var visibleItems = isExpanded ? folder.items : folder.items.slice(0, 5);
+
+    visibleItems.forEach(function(item){
+      grid.appendChild(makeThumbCard(item, item.role, item.meta, item.title, folder.isPrint));
+    });
+    box.appendChild(grid);
+
+    if (folder.items.length > 5) {
+      var foot = document.createElement("div");
+      foot.className = "folder-footer";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "view-more-btn";
+      var remaining = folder.items.length - 5;
+      btn.textContent = isExpanded ? "Show less" : "View more (+" + remaining + ")";
+      btn.onclick = function(){
+        expandedOther[folder.name] = !expandedOther[folder.name];
+        renderOtherOutputs();
+      };
+      foot.appendChild(btn);
+      box.appendChild(foot);
+    }
+
+    otherFoldersWrap.appendChild(box);
+  });
+}
+
+renderOtherOutputs();
 </script>
 </body>
 </html>
