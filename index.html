@@ -937,7 +937,7 @@ function openDrivePreview(item) {
   previewBody.innerHTML =
     '<iframe src="https://drive.google.com/file/d/' + fileId + '/preview" ' +
     'allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' +
-    (item.title || "Preview").replace(/"/g, """) + '"></iframe>';
+    (item.title || "Preview").replace(/"/g, "&quot;") + '"></iframe>';
 
   previewModal.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -1236,7 +1236,7 @@ var SHORT_UPDATES = [
   },
   {
     badge: "Weather Update",
-    title: "Pagasa raised Tropical Cyclone Wind Signal (TCWS) No. 1 in all provinces in Bicol as Typhoon \"Uwan\" approached the Philippine Area of Responsibility (PAR) on Friday, Nov. 7, and is expected to enter by early Saturday, Nov. 8.",
+    title: "Pagasa raised Tropical Cyclone Wind Signal (TCWS) No. 1 in all provinces in Bicol as Typhoon "Uwan" approached the Philippine Area of Responsibility (PAR) on Friday, Nov. 7, and is expected to enter by early Saturday, Nov. 8.",
     date: "November 07, 2025",
     url: "https://www.facebook.com/share/p/1JKNgpVXoC/"
   },
@@ -1260,7 +1260,7 @@ var SHORT_UPDATES = [
   },
   {
     badge: "Weather Update",
-    title: "As of 8:00 a.m. today, the low-pressure area (LPA) inside the Philippine Area of Responsibility (PAR), has developed into Tropical Depression \"Paolo\" currently located east of Catanduanes according to Pagasa.",
+    title: "As of 8:00 a.m. today, the low-pressure area (LPA) inside the Philippine Area of Responsibility (PAR), has developed into Tropical Depression "Paolo" currently located east of Catanduanes according to Pagasa.",
     date: "October 01, 2025",
     url: "https://www.facebook.com/share/p/1EEar3iyBN/"
   },
