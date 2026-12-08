@@ -276,7 +276,7 @@ h2.sec-title{
 a.card{
   display:flex;flex-direction:column;background:var(--card);
   border:1px solid var(--line);color:inherit;text-decoration:none;
-  border-radius:8px;overflow:hidden;
+  border-radius:8px;overflow:hidden;cursor:pointer;
   transition:border-color .2s, transform .15s;
 }
 a.card:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -469,6 +469,96 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   font-size:.92rem;
 }
 
+/* IN-APP PREVIEW LIGHTBOX MODAL (FOR GOOGLE DRIVE FILES) */
+.preview-modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(11,10,15,.82);
+  backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.preview-modal.open{
+  display:flex;
+}
+.preview-dialog{
+  width:100%;
+  max-width:920px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,.45);
+  display:flex;
+  flex-direction:column;
+}
+.preview-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 16px;
+  border-bottom:1px solid var(--line);
+  background:var(--bg-soft);
+}
+.preview-title-wrap{
+  min-width:0;
+}
+.preview-badge{
+  font-size:.65rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--accent);
+  margin:0 0 2px;
+}
+.preview-title{
+  font:700 1rem/1.25 Georgia,serif;
+  margin:0;
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.preview-close{
+  font:inherit;
+  font-size:1.25rem;
+  line-height:1;
+  width:34px;
+  height:34px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  transition:background .2s, color .2s;
+}
+.preview-close:hover{
+  background:var(--accent);
+  color:#ffffff;
+  border-color:var(--accent);
+}
+.preview-body{
+  position:relative;
+  width:100%;
+  height:min(74vh, 620px);
+  background:#0f0d14;
+  display:grid;
+  place-items:center;
+}
+.preview-body iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+}
+
 /* CENTERED FOOTER */
 footer{
   max-width:1100px;
@@ -538,6 +628,9 @@ footer{
     flex:0 1 calc((100% - 10px) / 2);
     min-width:0;
     max-width:none;
+  }
+  .preview-body{
+    height:62vh;
   }
 }
 </style>
@@ -630,6 +723,20 @@ footer{
 
 </div>
 
+<!-- IN-APP PREVIEW MODAL -->
+<div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="preview-dialog">
+    <div class="preview-top">
+      <div class="preview-title-wrap">
+        <p class="preview-badge" id="previewBadge">Preview</p>
+        <h3 class="preview-title" id="previewTitle">Output Preview</h3>
+      </div>
+      <button type="button" class="preview-close" id="previewClose" aria-label="Close preview">×</button>
+    </div>
+    <div class="preview-body" id="previewBody"></div>
+  </div>
+</div>
+
 <footer>
   <span>© 2026 Jovin Leron | All rights reserved</span>
 </footer>
@@ -657,6 +764,53 @@ themeBtn.onclick = function() {
   var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   applyTheme(current === "dark" ? "light" : "dark");
 };
+
+/* =========================================================
+   IN-APP PREVIEW MODAL CONTROLLER (FOR GOOGLE DRIVE FILES)
+   ========================================================= */
+var previewModal = document.getElementById("previewModal");
+var previewBadge = document.getElementById("previewBadge");
+var previewTitle = document.getElementById("previewTitle");
+var previewBody = document.getElementById("previewBody");
+var previewClose = document.getElementById("previewClose");
+
+function getDriveFileId(url) {
+  if (!url) return null;
+  var m = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  return m ? m[1] : null;
+}
+
+function openDrivePreview(item) {
+  var fileId = getDriveFileId(item.url);
+  if (!fileId) return false;
+
+  previewBadge.textContent = (item.type || "Multimedia") + (item.role ? " • " + item.role : "");
+  previewTitle.textContent = item.title || "Preview";
+  previewBody.innerHTML =
+    '<iframe src="https://drive.google.com/file/d/' + fileId + '/preview" ' +
+    'allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="' +
+    (item.title || "Preview").replace(/"/g, """) + '"></iframe>';
+
+  previewModal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  return true;
+}
+
+function closeDrivePreview() {
+  previewModal.classList.remove("open");
+  previewBody.innerHTML = "";
+  document.body.style.overflow = "";
+}
+
+previewClose.onclick = closeDrivePreview;
+previewModal.onclick = function(e) {
+  if (e.target === previewModal) closeDrivePreview();
+};
+document.addEventListener("keydown", function(e) {
+  if (e.key === "Escape" && previewModal.classList.contains("open")) {
+    closeDrivePreview();
+  }
+});
 
 /* =========================================================
    1. PHOTOS DATA (39 UNIQUE LINKS ORGANIZED IN FOLDERS)
@@ -1096,7 +1250,7 @@ var OTHER_FOLDERS = [
             type: "Brand Identity",
             title: "Pamana Logo",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1ZAzAQ6WKLyCT0R4dsG68zQJK5j5skAf8/view?usp=drive_link"
           },
           {
@@ -1104,7 +1258,7 @@ var OTHER_FOLDERS = [
             type: "Publication Material",
             title: "World Photography Day",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1sXGTlUA7CsPVY-zR9pklIc_SYJTWGK4b/view?usp=drive_link"
           },
           {
@@ -1112,7 +1266,7 @@ var OTHER_FOLDERS = [
             type: "Publication Material",
             title: "International Day of the World’s Indigenous People",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1Dwl5xRkoU8VKZshLsEVQMDUuckx1j1eH/view?usp=drive_link"
           },
           {
@@ -1120,7 +1274,7 @@ var OTHER_FOLDERS = [
             type: "Campaign Frame",
             title: "DP Blast",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1tNoFp2vLGTDJzejI525iyqFhrYgRl_jB/view?usp=drive_link"
           },
           {
@@ -1128,7 +1282,7 @@ var OTHER_FOLDERS = [
             type: "Advocacy Pubmat",
             title: "Gender-Based Violence",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1zIPz-YUrKfL9iT2vGUIWxAdBPzSEymRB/view?usp=drive_link"
           },
           {
@@ -1136,7 +1290,7 @@ var OTHER_FOLDERS = [
             type: "Commissioned Pubmat",
             title: "Chemistry: Commissioned Pubmat",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1Q8rkclC8bEz7mQXrFXoxpgSvDs3dGcNr/view?usp=drive_link"
           },
           {
@@ -1144,7 +1298,7 @@ var OTHER_FOLDERS = [
             type: "Promotional Material",
             title: "Pamana Promotional Post",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1924vukb_tkOwM5kzXX6OpuPBFYW3mYz5/view?usp=drive_link"
           },
           {
@@ -1152,7 +1306,7 @@ var OTHER_FOLDERS = [
             type: "Editorial Collateral",
             title: "PRESS ID",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1GvLG83kcyN1AWhxqpZnjdeX3Y25Z9ehN/view?usp=drive_link"
           },
           {
@@ -1160,7 +1314,7 @@ var OTHER_FOLDERS = [
             type: "Editorial Collateral",
             title: "PRESS ID",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/13Bj07_WvSBufwsu4EAFnwcjpT_DQAYw7/view?usp=drive_link"
           },
           {
@@ -1168,7 +1322,7 @@ var OTHER_FOLDERS = [
             type: "Social Media Card",
             title: "Quote Card",
             role: "Graphic Design",
-            meta: "Google Drive → View design",
+            meta: "Preview output",
             url: "https://drive.google.com/file/d/1T4IwhGK2KBHPDjzRLWKzdbLx1hqnXtEP/view?usp=drive_link"
           }
         ]
@@ -1202,7 +1356,7 @@ var OTHER_FOLDERS = [
             type: "Broadcast Spot",
             title: "TV Advertising",
             role: "Video Production",
-            meta: "Google Drive → Watch video",
+            meta: "Play preview",
             url: "https://drive.google.com/file/d/1zm1ymi2yWJw-ggj22y3PVDRNH1G0SoTD/view?usp=drive_link"
           },
           {
@@ -1210,7 +1364,7 @@ var OTHER_FOLDERS = [
             type: "Documentary",
             title: "Mini-Documentary",
             role: "Video Production",
-            meta: "Google Drive → Watch video",
+            meta: "Play preview",
             url: "https://drive.google.com/file/d/1uoJDvQRgy601wVq9xJVF1sZX4OI2b2Yv/view?usp=drive_link"
           },
           {
@@ -1218,7 +1372,7 @@ var OTHER_FOLDERS = [
             type: "Mobile Report",
             title: "Mobile Journalism",
             role: "Mobile Journalism",
-            meta: "Google Drive → Watch video",
+            meta: "Play preview",
             url: "https://drive.google.com/file/d/15yT4a3-kq885ZOvc687QSsn2scx844Hy/view?usp=drive_link"
           },
           {
@@ -1226,7 +1380,7 @@ var OTHER_FOLDERS = [
             type: "Mobile Report",
             title: "Mobile Journalism",
             role: "Mobile Journalism",
-            meta: "Google Drive → Watch video",
+            meta: "Play preview",
             url: "https://drive.google.com/file/d/18--QVsrUSLbhKNw4akSC-Ni7mtSxMuSH/view?usp=drive_link"
           },
           {
@@ -1234,7 +1388,7 @@ var OTHER_FOLDERS = [
             type: "Broadcast Audio",
             title: "Radio Advertising",
             role: "Audio Production",
-            meta: "Google Drive → Listen to audio",
+            meta: "Play preview",
             url: "https://drive.google.com/file/d/1qcXi5ySiaPRumLFt6Mx1IYABYd--gwJr/view?usp=drive_link"
           },
           {
@@ -1242,7 +1396,7 @@ var OTHER_FOLDERS = [
             type: "Documentary",
             title: "Documentary: Sobra sa Kulang",
             role: "Video Production",
-            meta: "Google Drive → Watch documentary",
+            meta: "Play preview",
             url: "https://drive.google.com/file/d/1dhEO5C2MUTzWuCFAJsBtsR7Zf-OPQzqC/view?usp=drive_link"
           }
         ]
@@ -1400,8 +1554,15 @@ function makeThumbCard(item, badgeText, metaText, fallbackLabel, isPrint){
   var a = document.createElement("a");
   a.className = "card";
   a.href = item.url;
-  a.target = "_blank";
-  a.rel = "noopener";
+  if (getDriveFileId(item.url)) {
+    a.onclick = function(e){
+      e.preventDefault();
+      openDrivePreview(item);
+    };
+  } else {
+    a.target = "_blank";
+    a.rel = "noopener";
+  }
   if (item.title) a.title = item.title + (item.role ? " — " + item.role : "");
 
   var ph = document.createElement("div");
