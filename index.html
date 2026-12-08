@@ -179,7 +179,7 @@ h2.sec-title{
   gap:14px;
 }
 
-/* CENTERED ROW WHEN FEWER THAN 5 CARDS (E.G. 3 FEATURED ARTICLES) */
+/* CENTERED ROW WHEN FEWER THAN 5 CARDS */
 .centered-cards{
   display:flex;
   flex-wrap:wrap;
@@ -192,7 +192,7 @@ h2.sec-title{
   max-width:240px;
 }
 
-/* FOLDER BOXES (PHOTOS, WRITTEN SUBFOLDER, OTHER OUTPUTS) */
+/* FOLDER BOXES & NESTED SUBFOLDERS */
 .folders-wrap{
   display:flex;
   flex-direction:column;
@@ -241,6 +241,38 @@ h2.sec-title{
   padding:4px 11px;
   border-radius:999px;
 }
+
+/* SUBFOLDERS INSIDE DIGITAL & MULTIMEDIA JOURNALISM */
+.subfolders-stack{
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+.subfolder-box{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px;
+}
+.subfolder-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+}
+.subfolder-head h4{
+  font:700 1rem/1.2 Georgia,serif;
+  margin:0;
+  color:var(--ink);
+}
+.subfolder-box a.card{
+  background:var(--bg-soft);
+}
+
 a.card{
   display:flex;flex-direction:column;background:var(--card);
   border:1px solid var(--line);color:inherit;text-decoration:none;
@@ -257,9 +289,23 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   place-items:center;
   color:var(--mute);
   font-size:.78rem;
+  text-align:center;
+  padding:0;
   overflow:hidden;
 }
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-fallback{
+  padding:12px;
+  font-size:.76rem;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-soft);
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  text-align:center;
+}
 
 /* PRINT JOURNALISM FULL-PAGE COVER RATIO (PORTRAIT BROADSHEET / MAGAZINE) */
 .ph-print{
@@ -338,7 +384,7 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   line-height:1.25;
 }
 
-/* 4. WRITTEN ARTICLES & UNIFORM PURPLE WIRE CARDS (NO DOTS, NO ICONS) */
+/* 4. WRITTEN ARTICLES & UNIFORM PURPLE WIRE CARDS */
 .written-wrap{
   display:flex;
   flex-direction:column;
@@ -407,19 +453,7 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   opacity:.75;
 }
 
-/* EMPTY FOLDER PLACEHOLDER */
-.empty-folder-note{
-  text-align:center;
-  color:var(--mute);
-  font-size:.88rem;
-  padding:22px 12px;
-  background:var(--card);
-  border:1px dashed var(--line);
-  border-radius:8px;
-  margin:0;
-}
-
-/* CONTACT MODAL / PLACEHOLDER */
+/* CONTACT PLACEHOLDER */
 .contact-box{
   max-width:520px;
   margin:0 auto;
@@ -462,7 +496,6 @@ footer{
 }
 
 @media (max-width:720px){
-  /* CLEAN MOBILE HEADER: BRAND LEFT, THEME RIGHT, CENTERED SECTION PILLS BELOW */
   .nav-inner{
     flex-wrap:wrap;
     padding:10px 16px;
@@ -490,6 +523,7 @@ footer{
   .avatar{width:124px;height:124px;margin-bottom:16px}
   .about-bio{font-size:.93rem}
   .folder-box{padding:14px}
+  .subfolder-box{padding:12px}
   .photo-grid,
   .video-grid,
   .story-list,
@@ -573,12 +607,12 @@ footer{
     <div class="written-wrap" id="written-wrap"></div>
   </section>
 
-  <!-- SECTION 5: OTHER JOURNALISM OUTPUTS (3 FOLDERS) -->
+  <!-- SECTION 5: OTHER JOURNALISM OUTPUTS -->
   <section id="multimedia">
     <div class="sec-header">
       <p class="eyebrow">Special Projects</p>
       <h2 class="sec-title">Other Journalism Outputs</h2>
-      <p class="sec-desc">Print layouts, broadsheets, magazines, web publications, and multimedia journalism productions.</p>
+      <p class="sec-desc">Print layouts, broadsheets, magazines, web publications, graphic designs, and multimedia journalism productions.</p>
     </div>
     <div class="folders-wrap" id="other-folders-wrap"></div>
   </section>
@@ -949,7 +983,7 @@ var SHORT_UPDATES = [
 ];
 
 /* =========================================================
-   4. OTHER JOURNALISM OUTPUTS (3 FOLDERS)
+   4. OTHER JOURNALISM OUTPUTS (PRINT + DIGITAL & MULTIMEDIA)
    ========================================================= */
 var OTHER_FOLDERS = [
   {
@@ -1007,48 +1041,243 @@ var OTHER_FOLDERS = [
     ]
   },
   {
-    name: "Digital Journalism",
-    isPrint: false,
-    items: [
+    name: "Digital & Multimedia Journalism",
+    subfolders: [
       {
-        id: "d01",
-        type: "Website Development",
-        title: "Pamana",
-        role: "Publisher • Developer",
-        meta: "ang-pamana.github.io/pamana → Visit site",
-        url: "https://ang-pamana.github.io/pamana/"
+        name: "Website Development",
+        items: [
+          {
+            id: "d01",
+            type: "Website Development",
+            title: "Pamana",
+            role: "Publisher • Developer",
+            meta: "ang-pamana.github.io/pamana → Visit site",
+            url: "https://ang-pamana.github.io/pamana/"
+          },
+          {
+            id: "d02",
+            type: "Website Development",
+            title: "Kadunong Magazine",
+            role: "Publisher • Creative Director (with Joseph Benedict Bernardino)",
+            meta: "kadunong.my.canva.site → Visit site",
+            url: "https://kadunong.my.canva.site/"
+          }
+        ]
       },
       {
-        id: "d02",
-        type: "Website Development",
-        title: "Kadunong Magazine",
-        role: "Publisher • Creative Director (with Joseph Benedict Bernardino)",
-        meta: "kadunong.my.canva.site → Visit site",
-        url: "https://kadunong.my.canva.site/"
+        name: "Layout and Graphics Design",
+        items: [
+          {
+            id: "lg01",
+            type: "Seamless Layout",
+            title: "Sweet and Sour Life: How ‘Kiwot’ Conserve Bicol’s Biodiversity",
+            role: "Layout & Graphic Design",
+            meta: "Facebook Post → View layout",
+            url: "https://www.facebook.com/share/p/1Cg8nqPNHK/"
+          },
+          {
+            id: "lg02",
+            type: "Seamless Layout",
+            title: "Kung Bakit Pinipili ang Pili",
+            role: "Layout & Graphic Design",
+            meta: "Facebook Post → View layout",
+            url: "https://www.facebook.com/share/p/1HA4tmeLpu/"
+          },
+          {
+            id: "lg03",
+            type: "Seamless Layout",
+            title: "Global Women’s Gap",
+            role: "Layout & Graphic Design",
+            meta: "Facebook Post → View layout",
+            url: "https://www.facebook.com/share/p/1AGED6dsaV/"
+          },
+          {
+            id: "lg04",
+            type: "Brand Identity",
+            title: "Pamana Logo",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1ZAzAQ6WKLyCT0R4dsG68zQJK5j5skAf8/view?usp=drive_link"
+          },
+          {
+            id: "lg05",
+            type: "Publication Material",
+            title: "World Photography Day",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1sXGTlUA7CsPVY-zR9pklIc_SYJTWGK4b/view?usp=drive_link"
+          },
+          {
+            id: "lg06",
+            type: "Publication Material",
+            title: "International Day of the World’s Indigenous People",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1Dwl5xRkoU8VKZshLsEVQMDUuckx1j1eH/view?usp=drive_link"
+          },
+          {
+            id: "lg07",
+            type: "Campaign Frame",
+            title: "DP Blast",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1tNoFp2vLGTDJzejI525iyqFhrYgRl_jB/view?usp=drive_link"
+          },
+          {
+            id: "lg08",
+            type: "Advocacy Pubmat",
+            title: "Gender-Based Violence",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1zIPz-YUrKfL9iT2vGUIWxAdBPzSEymRB/view?usp=drive_link"
+          },
+          {
+            id: "lg09",
+            type: "Commissioned Pubmat",
+            title: "Chemistry: Commissioned Pubmat",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1Q8rkclC8bEz7mQXrFXoxpgSvDs3dGcNr/view?usp=drive_link"
+          },
+          {
+            id: "lg10",
+            type: "Promotional Material",
+            title: "Pamana Promotional Post",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1924vukb_tkOwM5kzXX6OpuPBFYW3mYz5/view?usp=drive_link"
+          },
+          {
+            id: "lg11",
+            type: "Editorial Collateral",
+            title: "PRESS ID",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1GvLG83kcyN1AWhxqpZnjdeX3Y25Z9ehN/view?usp=drive_link"
+          },
+          {
+            id: "lg12",
+            type: "Editorial Collateral",
+            title: "PRESS ID",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/13Bj07_WvSBufwsu4EAFnwcjpT_DQAYw7/view?usp=drive_link"
+          },
+          {
+            id: "lg13",
+            type: "Social Media Card",
+            title: "Quote Card",
+            role: "Graphic Design",
+            meta: "Google Drive → View design",
+            url: "https://drive.google.com/file/d/1T4IwhGK2KBHPDjzRLWKzdbLx1hqnXtEP/view?usp=drive_link"
+          }
+        ]
+      },
+      {
+        name: "Photo Series",
+        items: [
+          {
+            id: "ps01",
+            type: "Photo Essay / Series",
+            title: "When December Returns",
+            role: "Photojournalism",
+            meta: "Facebook Post → View series",
+            url: "https://www.facebook.com/share/p/1CdfxByk6q/"
+          },
+          {
+            id: "ps02",
+            type: "Photo Essay / Series",
+            title: "Ipanalo Naman Natin Sila",
+            role: "Photojournalism",
+            meta: "Facebook Post → View series",
+            url: "https://www.facebook.com/share/p/1RNyvT8Tfq/"
+          }
+        ]
+      },
+      {
+        name: "Videos & Audios",
+        items: [
+          {
+            id: "va01",
+            type: "Broadcast Spot",
+            title: "TV Advertising",
+            role: "Video Production",
+            meta: "Google Drive → Watch video",
+            url: "https://drive.google.com/file/d/1zm1ymi2yWJw-ggj22y3PVDRNH1G0SoTD/view?usp=drive_link"
+          },
+          {
+            id: "va02",
+            type: "Documentary",
+            title: "Mini-Documentary",
+            role: "Video Production",
+            meta: "Google Drive → Watch video",
+            url: "https://drive.google.com/file/d/1uoJDvQRgy601wVq9xJVF1sZX4OI2b2Yv/view?usp=drive_link"
+          },
+          {
+            id: "va03",
+            type: "Mobile Report",
+            title: "Mobile Journalism",
+            role: "Mobile Journalism",
+            meta: "Google Drive → Watch video",
+            url: "https://drive.google.com/file/d/15yT4a3-kq885ZOvc687QSsn2scx844Hy/view?usp=drive_link"
+          },
+          {
+            id: "va04",
+            type: "Mobile Report",
+            title: "Mobile Journalism",
+            role: "Mobile Journalism",
+            meta: "Google Drive → Watch video",
+            url: "https://drive.google.com/file/d/18--QVsrUSLbhKNw4akSC-Ni7mtSxMuSH/view?usp=drive_link"
+          },
+          {
+            id: "va05",
+            type: "Broadcast Audio",
+            title: "Radio Advertising",
+            role: "Audio Production",
+            meta: "Google Drive → Listen to audio",
+            url: "https://drive.google.com/file/d/1qcXi5ySiaPRumLFt6Mx1IYABYd--gwJr/view?usp=drive_link"
+          },
+          {
+            id: "va06",
+            type: "Documentary",
+            title: "Documentary: Sobra sa Kulang",
+            role: "Video Production",
+            meta: "Google Drive → Watch documentary",
+            url: "https://drive.google.com/file/d/1dhEO5C2MUTzWuCFAJsBtsR7Zf-OPQzqC/view?usp=drive_link"
+          }
+        ]
       }
     ]
-  },
-  {
-    name: "Multimedia Journalism",
-    isPrint: false,
-    items: []
   }
 ];
 
 /* =========================================================
-   RENDER FUNCTIONS (WITH AUTO EXTENSION & HEYZINE FALLBACK)
+   RENDER FUNCTIONS (AUTO EXTENSION, HEYZINE & GDRIVE PREVIEW)
    ========================================================= */
 var foldersWrap = document.getElementById("folders-wrap"),
     expandedFolders = {};
 
-function getHeyzineCoverCandidates(url){
-  var m = url && url.match(/heyzine\.com\/flip-book\/([a-zA-Z0-9_-]+)\.html/);
-  if (!m) return [];
-  var hid = m[1];
-  return [
-    "https://cdnc.heyzine.com/flip-book/cover/" + hid + ".jpg",
-    "https://cdnc.heyzine.com/files/uploaded/v2/" + hid + ".jpg"
-  ];
+function getExternalPreviewCandidates(url){
+  if (!url) return [];
+  // Heyzine Flipbook cover
+  var hz = url.match(/heyzine\.com\/flip-book\/([a-zA-Z0-9_-]+)\.html/);
+  if (hz) {
+    var hid = hz[1];
+    return [
+      "https://cdnc.heyzine.com/flip-book/cover/" + hid + ".jpg",
+      "https://cdnc.heyzine.com/files/uploaded/v2/" + hid + ".jpg"
+    ];
+  }
+  // Google Drive file thumbnail
+  var gd = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (gd) {
+    var did = gd[1];
+    return [
+      "https://drive.google.com/thumbnail?id=" + did + "&sz=w800",
+      "https://lh3.googleusercontent.com/d/" + did + "=w800"
+    ];
+  }
+  return [];
 }
 
 function attachSmartImage(ph, idOrPath, fallbackLabel, extraUrls){
@@ -1057,9 +1286,6 @@ function attachSmartImage(ph, idOrPath, fallbackLabel, extraUrls){
   im.loading = "lazy";
 
   var candidates = [];
-  if (extraUrls && extraUrls.length) {
-    candidates = candidates.concat(extraUrls);
-  }
   if (idOrPath.indexOf(".") !== -1) {
     candidates.push(idOrPath);
   } else {
@@ -1072,6 +1298,9 @@ function attachSmartImage(ph, idOrPath, fallbackLabel, extraUrls){
       base + ".jpg.jpg"
     );
   }
+  if (extraUrls && extraUrls.length) {
+    candidates = candidates.concat(extraUrls);
+  }
 
   var idx = 0;
   im.src = candidates[idx];
@@ -1081,7 +1310,10 @@ function attachSmartImage(ph, idOrPath, fallbackLabel, extraUrls){
       im.src = candidates[idx];
     } else {
       im.style.display = "none";
-      ph.textContent = fallbackLabel;
+      var fb = document.createElement("div");
+      fb.className = "ph-fallback";
+      fb.textContent = fallbackLabel;
+      ph.appendChild(fb);
     }
   };
   ph.appendChild(im);
@@ -1174,8 +1406,8 @@ function makeThumbCard(item, badgeText, metaText, fallbackLabel, isPrint){
 
   var ph = document.createElement("div");
   ph.className = isPrint ? "ph-print" : "ph";
-  var heyzineCovers = getHeyzineCoverCandidates(item.url);
-  attachSmartImage(ph, item.thumb || item.id, fallbackLabel, heyzineCovers);
+  var externalCovers = getExternalPreviewCandidates(item.url);
+  attachSmartImage(ph, item.thumb || item.id, fallbackLabel, externalCovers);
 
   var tx = document.createElement("div");
   tx.className = "txt";
@@ -1233,7 +1465,7 @@ function renderVideos(){
 
 renderVideos();
 
-// Render Written Articles (Centered Main Featured Articles + Uniform Purple Short Updates Subfolder)
+// Render Written Articles
 var writtenWrap = document.getElementById("written-wrap"),
     updatesExpanded = false;
 
@@ -1319,7 +1551,7 @@ function makeUpdateCard(up, idx){
 function renderWritten(){
   writtenWrap.innerHTML = "";
 
-  // 1. Top 3 Main Written Articles (centered when fewer than 5 items)
+  // 1. Top 3 Main Written Articles (centered)
   var mainGrid = document.createElement("div");
   mainGrid.className = MAIN_STORIES.length < 5 ? "centered-cards" : "story-list";
   MAIN_STORIES.forEach(function(st){
@@ -1327,7 +1559,7 @@ function renderWritten(){
   });
   writtenWrap.appendChild(mainGrid);
 
-  // 2. Subfolder: Short Updates (20 items, latest to earliest)
+  // 2. Subfolder: Short Updates
   var box = document.createElement("div");
   box.className = "folder-box";
 
@@ -1369,9 +1601,37 @@ function renderWritten(){
 
 renderWritten();
 
-// Render Other Journalism Outputs (3 Folders: Print, Digital, Multimedia)
+// Render Other Journalism Outputs (Print Journalism + Digital & Multimedia Journalism with Subfolders)
 var otherFoldersWrap = document.getElementById("other-folders-wrap"),
     expandedOther = {};
+
+function renderCardGrid(parent, items, isPrint, expandKey){
+  var grid = document.createElement("div");
+  grid.className = items.length < 5 ? "centered-cards" : "multi-grid";
+  var isExpanded = !!expandedOther[expandKey];
+  var visibleItems = isExpanded ? items : items.slice(0, 5);
+
+  visibleItems.forEach(function(item){
+    grid.appendChild(makeThumbCard(item, item.role, item.meta, item.title, isPrint));
+  });
+  parent.appendChild(grid);
+
+  if (items.length > 5) {
+    var foot = document.createElement("div");
+    foot.className = "folder-footer";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "view-more-btn";
+    var remaining = items.length - 5;
+    btn.textContent = isExpanded ? "Show less" : "View more (+" + remaining + ")";
+    btn.onclick = function(){
+      expandedOther[expandKey] = !expandedOther[expandKey];
+      renderOtherOutputs();
+    };
+    foot.appendChild(btn);
+    parent.appendChild(foot);
+  }
+}
 
 function renderOtherOutputs(){
   otherFoldersWrap.innerHTML = "";
@@ -1380,48 +1640,41 @@ function renderOtherOutputs(){
     var box = document.createElement("div");
     box.className = "folder-box";
 
+    var totalCount = folder.subfolders
+      ? folder.subfolders.reduce(function(sum, sf){ return sum + sf.items.length; }, 0)
+      : folder.items.length;
+
     var head = document.createElement("div");
     head.className = "folder-head";
     head.innerHTML =
       '<div class="folder-title-group">' +
         '<h3>' + folder.name + '</h3>' +
       '</div>' +
-      '<span class="folder-count">' + folder.items.length + (folder.items.length === 1 ? ' output' : ' outputs') + '</span>';
+      '<span class="folder-count">' + totalCount + (totalCount === 1 ? ' output' : ' outputs') + '</span>';
     box.appendChild(head);
 
-    if (!folder.items.length) {
-      var note = document.createElement("p");
-      note.className = "empty-folder-note";
-      note.textContent = "Multimedia journalism outputs coming soon.";
-      box.appendChild(note);
-      otherFoldersWrap.appendChild(box);
-      return;
-    }
+    if (folder.subfolders) {
+      var stack = document.createElement("div");
+      stack.className = "subfolders-stack";
 
-    var grid = document.createElement("div");
-    grid.className = "multi-grid";
-    var isExpanded = !!expandedOther[folder.name];
-    var visibleItems = isExpanded ? folder.items : folder.items.slice(0, 5);
+      folder.subfolders.forEach(function(sub){
+        var subBox = document.createElement("div");
+        subBox.className = "subfolder-box";
 
-    visibleItems.forEach(function(item){
-      grid.appendChild(makeThumbCard(item, item.role, item.meta, item.title, folder.isPrint));
-    });
-    box.appendChild(grid);
+        var subHead = document.createElement("div");
+        subHead.className = "subfolder-head";
+        subHead.innerHTML =
+          '<h4>' + sub.name + '</h4>' +
+          '<span class="folder-count">' + sub.items.length + (sub.items.length === 1 ? ' output' : ' outputs') + '</span>';
+        subBox.appendChild(subHead);
 
-    if (folder.items.length > 5) {
-      var foot = document.createElement("div");
-      foot.className = "folder-footer";
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "view-more-btn";
-      var remaining = folder.items.length - 5;
-      btn.textContent = isExpanded ? "Show less" : "View more (+" + remaining + ")";
-      btn.onclick = function(){
-        expandedOther[folder.name] = !expandedOther[folder.name];
-        renderOtherOutputs();
-      };
-      foot.appendChild(btn);
-      box.appendChild(foot);
+        renderCardGrid(subBox, sub.items, false, folder.name + "::" + sub.name);
+        stack.appendChild(subBox);
+      });
+
+      box.appendChild(stack);
+    } else {
+      renderCardGrid(box, folder.items, !!folder.isPrint, folder.name);
     }
 
     otherFoldersWrap.appendChild(box);
