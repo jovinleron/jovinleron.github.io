@@ -467,107 +467,6 @@ a.card:hover h4, a.card:hover h3{color:var(--accent)}
   opacity:.75;
 }
 
-/* CONTACT SECTION */
-.contact-box{
-  max-width:680px;
-  margin:0 auto;
-  background:var(--bg-soft);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:26px 24px;
-  text-align:center;
-}
-.contact-intro{
-  margin:0 auto 20px;
-  color:var(--mute);
-  font-size:.93rem;
-  max-width:52ch;
-}
-.contact-grid{
-  display:grid;
-  grid-template-columns:repeat(3, minmax(0, 1fr));
-  gap:12px;
-  margin-bottom:20px;
-  text-align:left;
-}
-.contact-item{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px 14px;
-  display:flex;
-  flex-direction:column;
-  gap:4px;
-}
-.contact-label{
-  font-size:.66rem;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-  color:var(--accent);
-}
-.contact-val{
-  font-size:.84rem;
-  font-weight:600;
-  color:var(--ink);
-  word-break:break-word;
-  line-height:1.4;
-}
-.contact-val a{
-  color:var(--ink);
-  text-decoration:none;
-  transition:color .2s;
-}
-.contact-val a:hover{
-  color:var(--accent);
-  text-decoration:underline;
-}
-.copy-email-btn{
-  align-self:flex-start;
-  margin-top:4px;
-  font:inherit;
-  font-size:.72rem;
-  font-weight:600;
-  color:var(--accent);
-  background:var(--accent-soft);
-  border:1px solid transparent;
-  padding:3px 9px;
-  border-radius:999px;
-  cursor:pointer;
-  transition:background .2s, color .2s;
-}
-.copy-email-btn:hover{
-  background:var(--accent);
-  color:#ffffff;
-}
-.social-links{
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:10px;
-  padding-top:16px;
-  border-top:1px solid var(--line);
-}
-.social-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:.82rem;
-  font-weight:600;
-  color:var(--accent);
-  background:var(--card);
-  border:1px solid var(--accent);
-  padding:7px 15px;
-  border-radius:999px;
-  text-decoration:none;
-  transition:background .2s, color .2s, transform .15s;
-}
-.social-pill:hover{
-  background:var(--accent);
-  color:#ffffff;
-  transform:translateY(-1px);
-}
-
 /* IN-APP PREVIEW LIGHTBOX MODAL (FOR GOOGLE DRIVE FILES) */
 .preview-modal{
   position:fixed;
@@ -706,9 +605,6 @@ footer{
     padding:5px 6px;
     text-align:center;
   }
-  .contact-grid{
-    grid-template-columns:1fr;
-  }
 }
 
 @media (max-width:640px){
@@ -750,7 +646,6 @@ footer{
       <a href="#videos">Videos</a>
       <a href="#written">Written Articles</a>
       <a href="#multimedia">Multimedia</a>
-      <a href="#contact">Contact</a>
     </div>
     <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle dark or light mode">🌙 Dark</button>
   </div>
@@ -804,51 +699,13 @@ footer{
   </section>
 
   <!-- SECTION 5: OTHER JOURNALISM OUTPUTS -->
-  <section id="multimedia">
+  <section id="multimedia" style="border-bottom:none;">
     <div class="sec-header">
       <p class="eyebrow">Special Projects</p>
       <h2 class="sec-title">Other Journalism Outputs</h2>
       <p class="sec-desc">Print layouts, broadsheets, magazines, web publications, graphic designs, and multimedia journalism productions.</p>
     </div>
     <div class="folders-wrap" id="other-folders-wrap"></div>
-  </section>
-
-  <!-- SECTION 6: CONTACT -->
-  <section id="contact" style="border-bottom:none;">
-    <div class="sec-header">
-      <p class="eyebrow">Get In Touch</p>
-      <h2 class="sec-title">Contact</h2>
-    </div>
-    <div class="contact-box">
-      <p class="contact-intro">Open for internships, freelance multimedia coverage, and editorial collaborations.</p>
-
-      <div class="contact-grid">
-        <div class="contact-item">
-          <span class="contact-label">Email</span>
-          <span class="contact-val"><a href="mailto:jovinavellanoleron@gmail.com">jovinavellanoleron@gmail.com</a></span>
-          <button type="button" class="copy-email-btn" id="copyEmailBtn">Copy email</button>
-        </div>
-
-        <div class="contact-item">
-          <span class="contact-label">Location</span>
-          <span class="contact-val">Legazpi City, Albay, Philippines</span>
-        </div>
-
-        <div class="contact-item">
-          <span class="contact-label">Phone</span>
-          <span class="contact-val">
-            <a href="tel:+639911442036">0991 144 2036</a><br>
-            <a href="tel:+639369211339">0936 921 1339</a>
-          </span>
-        </div>
-      </div>
-
-      <div class="social-links">
-        <a class="social-pill" href="https://www.facebook.com/jovin.leron/" target="_blank" rel="noopener">Facebook Profile ↗</a>
-        <a class="social-pill" href="https://www.facebook.com/profile.php?id=61582014343191" target="_blank" rel="noopener">Facebook Photography Page ↗</a>
-        <a class="social-pill" href="https://www.instagram.com/jow_vein/" target="_blank" rel="noopener">Instagram (@jow_vein) ↗</a>
-      </div>
-    </div>
   </section>
 
 </div>
@@ -894,24 +751,6 @@ themeBtn.onclick = function() {
   var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
   applyTheme(current === "dark" ? "light" : "dark");
 };
-
-/* =========================================================
-   COPY EMAIL BUTTON
-   ========================================================= */
-var copyEmailBtn = document.getElementById("copyEmailBtn");
-if (copyEmailBtn) {
-  copyEmailBtn.onclick = function() {
-    var email = "jovinavellanoleron@gmail.com";
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(email).then(function() {
-        copyEmailBtn.textContent = "Copied!";
-        setTimeout(function() { copyEmailBtn.textContent = "Copy email"; }, 2000);
-      });
-    } else {
-      copyEmailBtn.textContent = email;
-    }
-  };
-}
 
 /* =========================================================
    IN-APP PREVIEW MODAL CONTROLLER (FOR GOOGLE DRIVE FILES)
@@ -1236,7 +1075,7 @@ var SHORT_UPDATES = [
   },
   {
     badge: "Weather Update",
-    title: "Pagasa raised Tropical Cyclone Wind Signal (TCWS) No. 1 in all provinces in Bicol as Typhoon "Uwan" approached the Philippine Area of Responsibility (PAR) on Friday, Nov. 7, and is expected to enter by early Saturday, Nov. 8.",
+    title: "Pagasa raised Tropical Cyclone Wind Signal (TCWS) No. 1 in all provinces in Bicol as Typhoon \"Uwan\" approached the Philippine Area of Responsibility (PAR) on Friday, Nov. 7, and is expected to enter by early Saturday, Nov. 8.",
     date: "November 07, 2025",
     url: "https://www.facebook.com/share/p/1JKNgpVXoC/"
   },
@@ -1260,7 +1099,7 @@ var SHORT_UPDATES = [
   },
   {
     badge: "Weather Update",
-    title: "As of 8:00 a.m. today, the low-pressure area (LPA) inside the Philippine Area of Responsibility (PAR), has developed into Tropical Depression "Paolo" currently located east of Catanduanes according to Pagasa.",
+    title: "As of 8:00 a.m. today, the low-pressure area (LPA) inside the Philippine Area of Responsibility (PAR), has developed into Tropical Depression \"Paolo\" currently located east of Catanduanes according to Pagasa.",
     date: "October 01, 2025",
     url: "https://www.facebook.com/share/p/1EEar3iyBN/"
   },
