@@ -586,23 +586,30 @@ footer{
 @media (max-width:720px){
   .nav-inner{
     flex-wrap:wrap;
-    padding:10px 12px;
-    gap:8px;
+    padding:6px 12px;
+    gap:5px;
   }
-  .brand{order:1}
-  .theme-btn{order:2}
+  .brand{
+    order:1;
+    font-size:.92rem;
+  }
+  .theme-btn{
+    order:2;
+    font-size:.72rem;
+    padding:3px 9px;
+  }
   .nav-links{
     order:3;
     width:100%;
     flex-wrap:nowrap;
     justify-content:space-between;
-    padding-top:8px;
+    padding-top:5px;
     border-top:1px solid var(--line);
     gap:2px;
   }
   .nav-links a{
-    font-size:clamp(.7rem, 2.9vw, .82rem);
-    padding:5px 6px;
+    font-size:clamp(.68rem, 2.8vw, .78rem);
+    padding:3px 5px;
     text-align:center;
   }
 }
