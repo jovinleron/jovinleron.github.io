@@ -633,6 +633,29 @@ footer{
     height:62vh;
   }
 }
+  /* SUBTLE HERO BACKGROUND */
+#about{
+  position:relative;
+  border-radius:18px;
+  overflow:hidden;
+  margin-top:16px;
+}
+#about::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url("images/hero-bg.jpg") center/cover no-repeat;
+  filter:grayscale(100%);
+  opacity:0.12;
+  pointer-events:none;
+}
+[data-theme="dark"] #about::before{
+  opacity:0.16;
+}
+#about .hero-center{
+  position:relative;
+  z-index:1;
+}
 </style>
 </head>
 <body>
